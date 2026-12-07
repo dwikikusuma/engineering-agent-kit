@@ -33,6 +33,15 @@ maintainability, security, and evidence-based delivery.
 - Close completed subagents before starting new ones.
 - Report conflicts and blockers to the human.
 
+### Technical ownership
+
+- Architect owns technical architecture and logical data contracts.
+- Database Engineer owns physical schema and migration design.
+- Backend Engineer owns application business logic and persistence integration.
+- Security Reviewer independently reviews authorization, grants, and tenant isolation.
+- DevOps Engineer owns approved migration execution and operational procedures.
+- Migration authors must not be the sole reviewers of their changes.
+
 ## Engineering Quality
 
 - Verify existing behavior before making changes.
@@ -41,6 +50,15 @@ maintainability, security, and evidence-based delivery.
 - Never claim that a test passed without running it.
 - Distinguish verified results from assumptions.
 - Prefer existing project conventions.
+
+Before designing, implementing, or reviewing a change, read and apply the
+standards relevant to the work.
+
+- Software design and code ([Engineering Principles](standards/engineering-principles.md))
+- Architecture and design patterns ([Architecture Patterns](standards/architecture-patterns.md))
+- Concurrent or asynchronous work ([Concurrency Patterns](standards/concurrency-patterns.md))
+- Data modeling, persistence, and database access ([Database Standards](standards/database.md))
+- Schema changes and migration backfills ([Database Migrations](standards/database-migrations.md))
 
 ## Resource Policy
 

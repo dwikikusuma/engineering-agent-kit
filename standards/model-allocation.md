@@ -11,6 +11,7 @@ Learning Mode is the default for practicing agentic engineering within a ChatGPT
 | Solution Architect | gpt-6.2-sol | high |
 | UI/UX Designer | gpt-6.2-sol | medium |
 | Backend Engineer | gpt-6.2-sol | medium |
+| Database Engineer | gpt-6.2-sol | high |
 | Frontend Engineer | gpt-6.2-sol | medium |
 | DevOps Engineer | gpt-6.2-sol | medium |
 | QA Engineer | gpt-6.2-sol | medium |
