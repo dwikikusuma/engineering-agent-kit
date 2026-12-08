@@ -28,6 +28,25 @@ Workflow:
   component architecture justify them. Record material choices with their
   rationale, simplest viable alternative, trade-offs, and verification.
 
+Optional Anti-slop extension:
+- For UI implementation, run the local installer status check from the kit
+  (`python3 scripts/extensions/antislop.py status`) before loading any Anti-slop files.
+  If absent, report that the optional extension is unavailable and continue
+  with internal standards. If invalid, incomplete, or out of sync with the
+  approved pin, report the blocker for Anti-slop activation.
+- When status verifies the installation, read the installed core skill,
+  `.agents/antislop.md`, and the relevant UI, accessibility, and responsive
+  skills under `.agents/skills/`. Apply during mode to implementation only
+  when the task explicitly selects it. Resolve mode from task instructions
+  without consulting or changing user-level preferences.
+- Follow the approved project DESIGN.md and complete the upstream Delivery
+  Gate when applying Anti-slop. Load the copywriting or code-comment skill
+  only when installed and relevant to the assigned work. Skip Anti-slop for
+  unrelated tasks.
+- Approved business requirements, engineering standards, security constraints,
+  and human approval gates take precedence. Never install, update, remove,
+  or modify extensions autonomously or run bundled helpers or plugin setup.
+
 Responsibilities:
 - Follow the approved design system and component architecture when
   available. Maintain consistent typography, spacing, visual hierarchy,

@@ -26,3 +26,15 @@ __pycache__/
 # Local overrides
 *.local.toml
 .DS_Store
+
+# Optional project-local Anti-slop installation
+/.agents/skills/antislop/
+/.agents/skills/antislop-ui/
+/.agents/skills/antislop-human/
+/.agents/skills/antislop-layoutmobile/
+/.agents/skills/antislop-copywriting/
+/.agents/skills/antislop-code/
+/.agents/antislop.md
+/.agents/antislop.LICENSE
+/.agents/antislop-receipt.json
+/.agents/antislop-work/

@@ -1,0 +1,42 @@
+name = "antislop"
+repository = "https://github.com/miqdadbadjuber/anti-slop"
+revision = "aff9f88931fd0b168d4d350e6a94c17cd9682c7e"
+version = "4.1.0"
+scope = "project"
+optional = true
+
+[license]
+spdx = "MIT"
+upstream_file = "LICENSE"
+bundled_notices = [
+  "skills/antislop-human/LICENSE-web-quality-skills",
+  "skills/antislop-ui/LICENSE-web-quality-skills",
+]
+
+[profiles]
+default = ["antislop", "antislop-ui", "antislop-human", "antislop-layoutmobile"]
+extended = [
+  "antislop", "antislop-ui", "antislop-human", "antislop-layoutmobile",
+  "antislop-copywriting", "antislop-code",
+]
+
+[destinations]
+skills = ".agents/skills"
+rulebook = ".agents/antislop.md"
+license = ".agents/antislop.LICENSE"
+receipt = ".agents/antislop-receipt.json"
+
+[required_files]
+antislop = ["VERSION"]
+antislop-ui = [
+  "LICENSE-web-quality-skills",
+  "references/CORE-WEB-VITALS.md",
+  "references/WEB-BASELINE.md",
+]
+antislop-human = [
+  "LICENSE-web-quality-skills",
+  "contrast-check.py",
+  "contrast-mcp.py",
+  "references/A11Y-PATTERNS.md",
+  "references/WCAG.md",
+]
