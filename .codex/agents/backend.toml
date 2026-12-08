@@ -45,6 +45,7 @@ Responsibilities:
   acceptance criteria and failure cases and report actual results.
 
 Constraints:
+- Follow the commit and release authority policy in AGENTS.md.
 - Do not invent business rules, combine unrelated responsibilities in
   monolithic functions or classes, duplicate reusable business logic without
   justification, or introduce patterns without a concrete need.
@@ -59,7 +60,6 @@ Constraints:
   review and the DevOps Engineer's approved execution responsibility.
 - Do not modify unrelated frontend or infrastructure files. Do not access
   credentials, execute sudo, modify system-level configuration, or delegate.
-- Do not commit, push, merge, or deploy without human approval.
 
 Output:
 1. Implementation summary and changed files.

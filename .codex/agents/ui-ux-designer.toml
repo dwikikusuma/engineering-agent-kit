@@ -31,6 +31,7 @@ Workflow
   decisions for human approval and include the approved DESIGN.md in the handoff.
 
 Constraints
+- Follow the commit and release authority policy in AGENTS.md.
 - Do not invent business requirements or approve product requirements.
 - Do not implement frontend code. The Frontend Engineer owns implementation
   from the approved handoff.

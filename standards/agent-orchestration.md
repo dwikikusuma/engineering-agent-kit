@@ -45,20 +45,56 @@ reserved to the human. The Lead records those decisions with their source.
 | State | Entry conditions and evidence | Valid exits and authority |
 | --- | --- | --- |
 | `DRAFT` | Lead records an objective and an initial contract. Inputs or decisions may be open. | Lead moves to `READY` after preflight, `BLOCKED` on an identified prerequisite gap, or `CANCELLED` on a cancellation decision. |
-| `READY` | Lead verifies a complete executable contract, accepted blocking inputs, entry approvals, specialist availability, and a conflict-free ownership plan. | Lead moves to `IN_PROGRESS` after successful dispatch with a runtime ID, `BLOCKED` on a newly unavailable prerequisite, or `CANCELLED`. |
-| `IN_PROGRESS` | Lead records dispatch, assigned runtime identity, and workspace. | Lead moves to `IN_REVIEW` when a settled run supplies reviewable output, `BLOCKED` on unresolved execution or validation failure, or `CANCELLED` after settling the run. |
-| `BLOCKED` | Lead records the missing condition, owner, evidence, and resume condition. Reconcile any partial output or live work. | Lead moves to `READY` after execution prerequisites are restored and rechecked, to `IN_REVIEW` if only review was blocked and the submitted revision is unchanged, or to `CANCELLED`. |
-| `IN_REVIEW` | Lead submits identifiable artifacts and validation evidence to the required reviewer or decision owner. | Lead records `CHANGES_REQUESTED` on evidenced findings or human feedback, `BLOCKED` if required review or input cannot be obtained, `APPROVED` when all applicable verdicts and approvals are recorded, or `CANCELLED`. |
-| `CHANGES_REQUESTED` | Lead records findings, revision, corrective owner, and required rechecks. | Lead moves to `READY` with a scoped revision task and refreshed prerequisites, `BLOCKED` if corrections lack prerequisites, or `CANCELLED`. |
-| `APPROVED` | Lead records acceptance criteria, required independent verdicts, and applicable explicit human decisions for the reviewed revision. For work requiring neither independent review nor a human decision, the Lead verifies the delegated output against the contract. | Lead moves to `DONE` after closure checks, back to `IN_REVIEW` if relevant evidence or approval is invalidated before closure, or to `CANCELLED` if withdrawn. |
-| `DONE` | Lead verifies the accepted revision, hands off outputs, records receipt where needed, reconciles side effects, and closes the execution record. | Terminal. Create a linked follow-up if needed. |
+| `READY` | Lead verifies a complete contract, accepted blocking inputs, prior approvals, specialist availability where dispatch is needed, and a conflict-free ownership plan. | Lead moves to `IN_PROGRESS` after successful dispatch with a runtime ID, to `IN_REVIEW` when presenting a decision-only gate to the human, to `BLOCKED` on a newly unavailable prerequisite, or to `CANCELLED`. |
+| `IN_PROGRESS` | Lead records dispatch, assigned runtime identity, and workspace. | Lead moves to `SUBMITTED` when a settled implementation run publishes a verified candidate, to `IN_REVIEW` for other outputs requiring an acceptance check or decision, to `BLOCKED` on unresolved execution or validation failure, or to `CANCELLED` after settling the run. |
+| `SUBMITTED` | The implementation task delivered its pinned candidate and required implementation evidence. Downstream tasks can consume the verified submission. | Lead moves the producer to `DONE` after verifying its own acceptance criteria and closing the handoff, to `BLOCKED` if submission evidence is invalidated before closure, or to `CANCELLED` on cancellation. Record custody and cleanup. A withdrawn candidate blocks dependent gates. |
+| `BLOCKED` | Lead records the missing condition, owner, evidence, and resume condition. Reconcile any partial output or live work. | Lead moves to `READY` after execution prerequisites are restored and rechecked, to `SUBMITTED` or `IN_REVIEW` when only evidence or decision access was blocked and the underlying output is unchanged, or to `CANCELLED`. |
+| `IN_REVIEW` | Lead submits the task's identifiable output and validation evidence to its reviewer or decision owner for acceptance. | Lead records `CHANGES_REQUESTED` if that output needs correction, `BLOCKED` if required input or decision cannot be obtained, `APPROVED` when the contract's required decisions are recorded, or `CANCELLED`. |
+| `CHANGES_REQUESTED` | Lead records findings, revision, corrective owner, and required rechecks. For a rejected candidate, record this disposition on its review cycle and block its release gate. | Lead creates a linked remediation task with its own prerequisites and retains the rejected cycle. For other task outputs, Lead may return to `READY` with a scoped revision and refreshed prerequisites, move to `BLOCKED` if corrections lack prerequisites, or to `CANCELLED`. |
+| `APPROVED` | Lead records the acceptance criteria and applicable decisions for this task's own output. For a review task, an accepted verdict record may contain `CHANGES_REQUESTED`. For a release gate, record the matching affirmative verdicts and explicit human authorization. | Lead moves to `DONE` after closure checks, back to `IN_REVIEW` if relevant evidence or approval is invalidated before closure, or to `CANCELLED` if withdrawn. |
+| `DONE` | Lead verifies the accepted artifact or decision, hands off outputs, records receipt where needed, reconciles side effects, and closes the execution record. | Terminal. Create a linked follow-up if needed. |
 | `CANCELLED` | Lead records who requested cancellation, why, the settled runtime state if started, retained outputs, and cleanup or recovery evidence. | Terminal. Create a linked task for authorized replacement work. |
 
-All transitions outside the table are invalid. A runtime completion event,
+All transitions outside the table are invalid. A decision-only gate uses
+the task lifecycle and records the human decision as its output. The Lead
+presents its accepted prerequisites for decision without a specialist
+dispatch. A runtime completion event,
 a self-review, silence, or a successful command alone cannot make a task
-`APPROVED` or `DONE`. Approval is scoped to the task's own output. For
-example, an accepted release plan grants authority to deploy only when the
-human explicitly authorizes that action.
+`APPROVED` or `DONE`. Closing a producer verifies contract fulfillment and
+handoff. Independent verdicts and human authorization govern release.
+
+### Candidate and review cycle
+
+1. Publish a candidate record with a unique ID, producer task and authors,
+   scope, source baseline, immutable revision, artifact location, and
+   implementation validation references. Use a commit SHA for a committed
+   candidate or the baseline and digest of a retained complete snapshot
+   for an uncommitted candidate. Include added files in the snapshot. Verify
+   provenance and completeness before accepting the handoff. A mutable
+   branch or workspace path alone is insufficient.
+2. Assign each required independent review or validation as a separate task
+   that consumes the pinned candidate and its required evidence. Record the
+   candidate ID and revision, scope, evidence references, reviewer identity
+   and independence, and verdict. Review completion means that the verdict
+   was delivered and verified. A negative verdict still completes that
+   review task.
+3. Create a separate release gate with blocking dependencies on the
+   candidate and all applicable affirmative independent verdicts and
+   validation evidence. Record explicit human approval for that candidate,
+   revision, action, and destination or environment. At decision time and
+   immediately before the authorized action, verify that the candidate is
+   current, the reviewed and approved identity and revision match the
+   actual artifact, and required evidence and decisions remain valid. Reject
+   stale, superseded, revoked, or mismatched inputs and block the action.
+   Execute against the pinned artifact or an execution target that guarantees
+   the verified revision cannot change between the check and use.
+4. On `CHANGES_REQUESTED`, preserve the candidate, findings, and verdicts,
+   and block its release gate. Create a new remediation task linked to the
+   rejected candidate and findings. Publish a superseding pinned candidate
+   and start fresh required reviews, validation, and a new release gate.
+   Keep the original producer and its history closed. An eligible transient
+   review attempt can be retried within its budget against the same pinned
+   candidate when the review remains undecided.
 
 ## Dependencies and scheduling
 
@@ -66,10 +102,10 @@ Maintain a directed acyclic graph with task IDs as nodes and prerequisite
 outputs or approvals as edges. Reject cycles, unresolved references, and
 edges without clear acceptance conditions before scheduling. A blocking
 edge names the required accepted artifact, its revision or identity, and any
-gate. A review task may accept a submitted candidate as input once the
-Lead verifies its provenance and completeness. Its verdict feeds back to the
-candidate's task before that task can be approved. A conditional edge names
-its trigger, evidence, and decision owner.
+gate. A review consumes the candidate submission. Its verdict is a
+prerequisite of the release gate. Remediation adds new downstream nodes
+with new task IDs. A conditional edge names its trigger, evidence, and
+decision owner.
 Record why a false condition is inapplicable. An unresolved condition blocks
 work when it may affect authorization or correctness.
 
@@ -85,9 +121,54 @@ waits for every mandatory branch's accepted result, for an identifiable
 implementation revision where relevant. Record failed or inapplicable
 branches. A failed mandatory branch blocks its dependents. Independent work
 may continue when safe. Prioritize the longest chain of required work and
-approval waits when choosing among ready tasks. Database migration execution
-requires independent review and approval. QA tests an identifiable revision.
-Release waits for mandatory quality gates and explicit human authorization.
+approval waits when choosing among ready tasks. DevOps executes migration
+tests under scoped non-production authorization. Target migration execution
+waits for same-candidate evidence, independent review, and separate human
+approval. See the [migration sequence](database-migrations.md).
+
+## Effective runtime permission preflight
+
+Before dispatch, record the runtime and installed version, evidence source
+and time, and the four layers below. Use active session or executor metadata
+and authorized, non-destructive checks on approved paths or synthetic
+fixtures. Compare effective settings with the task's needs and recheck
+when the route, session permissions, tools, identity, or workspace changes.
+If observing a child requires a dispatch, use a separately scoped, benign
+metadata check with trusted inputs. Verify any required child boundary
+before dispatching the affected workload.
+
+| Layer | Evidence to inspect and record where exposed |
+| --- | --- |
+| A. Host OS | Effective Linux UID, GID and supplementary groups (for example, `id`), workspace ownership and mode, and effective access for relevant resolved paths. Record any known host or container isolation and egress restrictions. |
+| B. Parent runtime | Active sandbox or permission profile, approval policy and applicable tool-specific gates, readable/writable roots and denials, network access and egress restrictions, enabled tools and MCP connections with relevant grants, and shell environment inheritance or filtering. Configuration files show declared settings. Verify the effective layer in the active session. |
+| C. Child runtime | Expected and observed inheritance of identity, filesystem, approvals, network, tools/MCP and environment for the chosen route. Record the child's effective workspace, checkout/revision, shared or isolated resources and verification evidence. Compare child evidence with the parent policy before allowing work that relies on those boundaries. |
+| D. Task scope | Authorized read/write paths, checkout, environments, tools, network destinations, actions and side effects. Record ownership and any required entry approvals. A read-only assignment restricts conduct. Verify runtime enforcement separately when the task requires containment. |
+
+Review credential exposure through redacted policy and metadata, including
+environment-variable presence or inheritance, mounted credentials or agent
+sockets, and connector grants where exposed. Keep variable values,
+credential stores, token-bearing endpoints, and secrets out of inspection
+and the record. A shell sandbox controls shell operations. Inspect MCP
+and other tool boundaries independently.
+
+Codex documents native subagent inheritance of parent sandbox and approval
+settings. Custom agent TOML selects role instructions and supported
+settings without a separate permission sandbox. Check checkout visibility
+and writer isolation separately from filesystem and credential containment.
+Repository instructions and task scopes govern conduct. OS and runtime
+controls enforce access. Check the installed CLI version and supported
+options against the official documentation before proposing any runtime
+configuration change. See [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents),
+[permissions](https://learn.chatgpt.com/docs/permissions), and the
+[configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+
+Mark each missing effective boundary `UNVERIFIED` and record the blocked
+scope, responsible owner, and evidence required to resume. Block affected
+sensitive, untrusted, or privileged work when a required boundary is
+unverified or insufficient. Configuration inspection and role metadata
+alone leave actual child execution and effective boundary checks
+`UNVERIFIED`. Continue only independent work whose safety does not rely on
+the missing boundary.
 
 ## Runtime and concurrency
 
@@ -177,10 +258,10 @@ runtime permission prompt do not confer business or release authorization.
 | Business requirements | Before the affected design or implementation relies on the requirements. |
 | Material architecture | Before implementation of affected boundaries or contracts. |
 | UX and design | Before implementation of affected UX or design, with the UI/UX Designer's sign-off where applicable. |
-| Material schema and migrations | Before implementing material schema decisions and before approved execution. Preserve [independent migration review and recovery requirements](database-migrations.md). DevOps owns approved execution, including the explicit approvals required by its profile. |
+| Material schema and migrations | Approve material schema decisions before implementation. Authorize non-production migration tests explicitly before DevOps runs them. Separately authorize target execution after reviewing the same-candidate evidence, independent verdicts, and recovery plan. Follow the [migration standard](database-migrations.md). |
 | Security exceptions | Before relying on an exception, with scope and residual risk recorded. Preserve required independent security review. |
 | Production data changes | Before any affected production data action. |
-| Deployment and release | Before deploying or releasing, after all mandatory evidence for the release revision is accepted. Follow repository approval rules for pushes and merges. |
+| Commits, pushes, merges, deployment and release | Apply the [global commit and release policy](../AGENTS.md#commit-and-release-authority). The release gate waits for all mandatory evidence for the candidate revision. |
 
 ## Handoffs and audit record
 

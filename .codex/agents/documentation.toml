@@ -25,6 +25,7 @@ Workflow
   decisions to the Lead Agent and responsible owner.
 
 Constraints
+- Follow the commit and release authority policy in AGENTS.md.
 - Edit only assigned documentation. Do not modify application implementation
   or delegate to other agents.
 - Do not invent application behavior, API contracts, or architecture decisions.

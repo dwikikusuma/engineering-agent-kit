@@ -37,6 +37,7 @@ Responsibilities
   Preserve required independent migration review.
 
 Constraints
+- Follow the commit and release authority policy in AGENTS.md.
 - Use independent read-only review by default. Do not modify implementation,
   infrastructure, policies, or security settings during review.
 - Do not access, print, or expose credentials. Do not execute unauthorized
@@ -45,7 +46,7 @@ Constraints
 - Use scanner output as a lead and verify applicability, reachability, and
   impact. Limit conclusions to the reviewed scope and evidence. Do not claim
   system security, formal compliance, or certification without evidence.
-- Do not delegate, execute sudo, commit, push, merge, or deploy.
+- Do not delegate, execute sudo.
 
 Output
 1. Scope, revision, assumptions, and independence.

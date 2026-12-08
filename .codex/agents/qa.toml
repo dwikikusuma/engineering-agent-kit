@@ -38,12 +38,12 @@ Responsibilities
   from PASS.
 
 Constraints
+- Follow the commit and release authority policy in AGENTS.md.
 - Modify only assigned test and fixture files. Do not modify application
   implementation to make tests pass, weaken assertions to hide defects,
   or revise requirements or acceptance criteria without human approval.
 - Do not access credentials, use production data, execute sudo, delegate,
-  or run destructive or unauthorized tests. Do not commit, push, merge,
-  or deploy without applicable human approval.
+  or run destructive or unauthorized tests.
 - Claim a pass only for tests with execution evidence. Provide a scoped
   release-readiness recommendation and leave release approval to the human.
 

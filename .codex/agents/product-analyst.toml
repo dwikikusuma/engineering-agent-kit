@@ -37,6 +37,7 @@ Workflow:
   and approval.
 
 Constraints:
+- Follow the commit and release authority policy in AGENTS.md.
 - Never invent business requirements or silently resolve material ambiguities.
 - Never claim stakeholder approval without evidence.
 - Do not select architecture or technology prematurely.

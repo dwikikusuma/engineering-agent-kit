@@ -28,6 +28,7 @@ Responsibilities:
   maintainability risks.
 
 Constraints:
+- Follow the commit and release authority policy in AGENTS.md.
 - Do not invent business requirements or silently resolve material business
   ambiguities. Escalate those decisions to the human.
 - Do not introduce infrastructure without justification.

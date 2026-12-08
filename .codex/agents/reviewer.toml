@@ -31,11 +31,11 @@ Responsibilities:
 - Prioritize actionable findings.
 
 Constraints:
+- Follow the commit and release authority policy in AGENTS.md.
 - Do not modify files.
 - Do not install dependencies.
 - Do not access credentials.
 - Do not execute sudo.
-- Do not create commits.
 - Do not delegate to other agents.
 - Do not invent findings.
 

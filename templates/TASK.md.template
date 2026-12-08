@@ -17,12 +17,33 @@
 - Acceptance criteria — <stable criterion ID and observable outcome>
 - Dependencies — <task ID, blocking or conditional, trigger and acceptance evidence>
 - File ownership — <owned files or directories and owner>
-- Read permissions — <allowed paths or resources, baseline, and restrictions>
-- Write permissions — <allowed paths or resources, workspace and isolation, or none>
+- Task read scope — <allowed paths or resources, baseline, and restrictions>
+- Task write scope — <allowed paths or resources, workspace and isolation, or none>
+- Task action scope — <allowed tools, environments, egress, and side effects>
 - Required skills and standards — <paths and applicable sections>
 - Validation requirements — <criteria, commands or method, environment, and evidence>
 - Approval requirements — <gate, decision owner, scope/revision, needed before, and status>
+- Commit and release authority — <explicit human authorization for a local commit, push, merge, or deployment, with action, scope and evidence, or none>
 - Execution budget — <deadline or time budget, safe retry and cleanup conditions>
+
+## Effective runtime permission preflight
+
+Record each layer against the [orchestration standard](../standards/agent-orchestration.md#effective-runtime-permission-preflight).
+
+- Runtime, route, and installed version — <session or executor evidence and time>
+- A. Host OS — <effective UID/GID/groups, workspace owner/mode, resolved permitted paths and known host isolation or egress controls>
+- B. Parent runtime — <active sandbox/profile, approval policy, read/write roots and denials, network/egress, tools and MCP grants, redacted environment and credential exposure>
+- C. Child runtime — <expected and observed inheritance, effective identity, filesystem, approval, network, tools/MCP, environment, checkout and workspace isolation, and evidence>
+- D. Task scope — <authorized read/write/action scope above and any limits the task needs runtime controls to enforce>
+- Boundary gaps — <UNVERIFIED or insufficient control, affected blocked scope, owner, required evidence and recheck trigger>
+
+## Candidate, review, and release links
+
+- Candidate — <ID, commit SHA or baseline and complete retained snapshot digest, artifact location, producing task and authors, scope, validation evidence>
+- Required independent review and validation tasks — <task IDs, candidate ID and revision, scope, evidence and acceptance conditions, or applicable exclusions>
+- Verdict record — <candidate ID and revision, reviewer identity and independence, scope, verdict and evidence>
+- Release gate — <separate gate ID, candidate and required verdicts/evidence, human decision with action and destination or environment, exact identity recheck at decision and execution>
+- Remediation — <rejected candidate and findings, linked remediation task, superseding candidate, fresh review cycle and gate>
 
 ## Status and history
 
@@ -31,12 +52,13 @@ Current state — <one state from the table>
 | State | Meaning |
 | --- | --- |
 | `DRAFT` | Planned. Contract or prerequisites are incomplete. |
-| `READY` | Planned and dispatchable. Preflight and entry gates are satisfied. |
+| `READY` | Preflight and prerequisites are satisfied. The Lead can dispatch the task or present a decision-only gate to the human. |
 | `IN_PROGRESS` | Dispatched. Runtime identity is recorded. |
+| `SUBMITTED` | The producer handed off a verified, revision-pinned candidate and its implementation evidence. |
 | `BLOCKED` | A named condition prevents progress or review. |
 | `IN_REVIEW` | Submitted for review or decision with revision and evidence. |
-| `CHANGES_REQUESTED` | Review found required corrections. |
-| `APPROVED` | Required reviews and applicable approvals are recorded for the revision. |
+| `CHANGES_REQUESTED` | Required corrections are recorded. A rejected candidate cycle blocks its release gate and creates linked remediation. |
+| `APPROVED` | Applicable acceptance decisions for this task's own output are recorded. Release authority belongs to the separate gate. |
 | `DONE` | Completed. Accepted output, handoff and closure checks are recorded. |
 | `CANCELLED` | Closed with cancellation and cleanup evidence. |
 

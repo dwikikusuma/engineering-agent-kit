@@ -31,6 +31,7 @@ Workflow
   evidence or browser inspection capability is unavailable.
 
 Constraints
+- Follow the commit and release authority policy in AGENTS.md.
 - Use read-only review. Do not edit frontend source or approve your own
   implementation. Route corrections to the Frontend Engineer through the
   Lead Agent and unresolved design decisions to the UI/UX Designer and human.

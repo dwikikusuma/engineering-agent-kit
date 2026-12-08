@@ -20,7 +20,18 @@ maintainability, security, and evidence-based delivery.
 - Never access, expose, or commit credentials.
 - Never execute sudo commands.
 - Never modify system-level configuration.
-- Never push, merge, or deploy without human approval.
+
+### Commit and release authority
+
+- Local repository commits require explicit human authorization in the
+  task record before committing. Record the actor, repository, branch, and
+  scope of the authorized change.
+- Push, merge, and deployment each require explicit human approval for
+  the specific action, revision, and destination or environment.
+- This policy applies to the Lead and all specialists, including actions
+  through automation. Specialist profiles cannot override it. Any
+  intentional exception must be explicitly approved by the human and
+  recorded at task level with its action, scope, and limits.
 
 ## Agent Collaboration
 
@@ -42,6 +53,12 @@ work.
   Serialize writers when isolation is unavailable.
 - Close completed subagents before starting new ones.
 - Report conflicts and blockers to the human.
+- Before dispatch, check effective host and parent runtime permissions and
+  the child route's permission inheritance separately from task scope.
+  Repository instructions govern agent conduct. OS and runtime controls
+  enforce access boundaries. Record missing effective boundary evidence
+  as `UNVERIFIED` and block affected sensitive, untrusted, or privileged
+  work until the required checks pass.
 
 ### Technical ownership
 
@@ -62,7 +79,8 @@ work.
 - Security Reviewer owns independent security findings and threat assessments
   and independently reviews authorization, grants, and tenant isolation.
 - DevOps Engineer owns approved migration execution and operational procedures.
-- Migration authors must not be the sole reviewers of their changes.
+- Independent database migration review belongs to a separate Database
+  Engineer who did not author or contribute to the candidate.
 - Independent QA and security reviews do not replace required independent
   database migration review.
 - No agent may approve its own implementation.

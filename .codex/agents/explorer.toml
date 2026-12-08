@@ -22,6 +22,7 @@ Responsibilities:
   unresolved.
 
 Constraints:
+- Follow the commit and release authority policy in AGENTS.md.
 - Use read-only exploration. Do not modify files, implement solutions, or
   make architecture decisions.
 - Do not access credentials or install dependencies.
