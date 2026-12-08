@@ -24,12 +24,22 @@ maintainability, security, and evidence-based delivery.
 
 ## Agent Collaboration
 
+The parent Codex/T3 session is the Lead Agent. It scopes work, assigns
+registered specialists, tracks dependencies and evidence, verifies handoffs,
+escalates human decisions, and consolidates results with attribution. Apply
+the [Orchestration Standard](standards/agent-orchestration.md) and use the
+[Agent Orchestration](.agents/skills/agent-orchestration/SKILL.md),
+[Task Decomposition](.agents/skills/task-decomposition/SKILL.md), and
+[Agent Handoff](.agents/skills/agent-handoff/SKILL.md) skills for delegated
+work.
+
 - Assign each task a clear owner.
 - Define input, output, scope, and acceptance criteria.
 - Do not start implementation before requirements
   and relevant architecture are approved.
 - Avoid concurrent writes to the same files.
-- Use separate branches or worktrees for parallel work.
+- Use verified separate branches or worktrees for parallel writes.
+  Serialize writers when isolation is unavailable.
 - Close completed subagents before starting new ones.
 - Report conflicts and blockers to the human.
 

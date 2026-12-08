@@ -1,0 +1,58 @@
+# <Task ID> — <Title>
+
+## Objective and ownership
+
+- Parent initiative and runtime ID when available — <reference>
+- Objective and requirement references — <outcome and source>
+- Assigned registered specialist — <profile name>
+- Planned model, reasoning, and speed — <allocation and policy reference>
+- Risk classification — <low, moderate, or high with rationale and controls>
+
+## Work contract
+
+- Required inputs — <artifact or decision, revision, location, and access>
+- Expected outputs — <artifact, location or format, and consumer>
+- Scope — <authorized work and environment>
+- Explicit non-goals — <excluded work and side effects>
+- Acceptance criteria — <stable criterion ID and observable outcome>
+- Dependencies — <task ID, blocking or conditional, trigger and acceptance evidence>
+- File ownership — <owned files or directories and owner>
+- Read permissions — <allowed paths or resources, baseline, and restrictions>
+- Write permissions — <allowed paths or resources, workspace and isolation, or none>
+- Required skills and standards — <paths and applicable sections>
+- Validation requirements — <criteria, commands or method, environment, and evidence>
+- Approval requirements — <gate, decision owner, scope/revision, needed before, and status>
+- Execution budget — <deadline or time budget, safe retry and cleanup conditions>
+
+## Status and history
+
+Current state — <one state from the table>
+
+| State | Meaning |
+| --- | --- |
+| `DRAFT` | Planned. Contract or prerequisites are incomplete. |
+| `READY` | Planned and dispatchable. Preflight and entry gates are satisfied. |
+| `IN_PROGRESS` | Dispatched. Runtime identity is recorded. |
+| `BLOCKED` | A named condition prevents progress or review. |
+| `IN_REVIEW` | Submitted for review or decision with revision and evidence. |
+| `CHANGES_REQUESTED` | Review found required corrections. |
+| `APPROVED` | Required reviews and applicable approvals are recorded for the revision. |
+| `DONE` | Completed. Accepted output, handoff and closure checks are recorded. |
+| `CANCELLED` | Closed with cancellation and cleanup evidence. |
+
+History — <time, prior state, new state, actor, reason, evidence>
+Blocker or review findings — <condition, owner, and resume/recheck evidence>
+
+## Execution and handoff record
+
+- Runtime agent, task, parent and attempt IDs — <IDs where exposed>
+- Runtime settings — <requested settings, verified execution settings and evidence, or unverified>
+- Revision and workspace — <baseline, output revision or hash, and location>
+- Inputs and output artifacts used — <paths or references and revisions>
+- Changed files — <added, modified, deleted, or none>
+- Decisions — <rationale, trade-offs, owner, and source>
+- Validation — <commands, exit codes and outcomes, evidence references and gaps>
+- Review and approval status — <verdicts, human decisions, scope and evidence>
+- Handoff receipt — <recipient, accepted or rejected, checks and follow-up>
+- Open risks and blockers — <impact, owner, and remaining evidence>
+- Next action and closure — <action, owner, and cleanup or handoff evidence>
