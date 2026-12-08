@@ -38,9 +38,16 @@ maintainability, security, and evidence-based delivery.
 - Architect owns technical architecture and logical data contracts.
 - Database Engineer owns physical schema and migration design.
 - Backend Engineer owns application business logic and persistence integration.
-- Security Reviewer independently reviews authorization, grants, and tenant isolation.
+- Engineering agents own implementation-level tests.
+- QA Engineer owns independent test planning, integration validation, and
+  regression testing.
+- Security Reviewer owns independent security findings and threat assessments
+  and independently reviews authorization, grants, and tenant isolation.
 - DevOps Engineer owns approved migration execution and operational procedures.
 - Migration authors must not be the sole reviewers of their changes.
+- Independent QA and security reviews do not replace required independent
+  database migration review.
+- Human approval remains required for release and production actions.
 
 ## Engineering Quality
 
@@ -59,6 +66,8 @@ standards relevant to the work.
 - Concurrent or asynchronous work ([Concurrency Patterns](standards/concurrency-patterns.md))
 - Data modeling, persistence, and database access ([Database Standards](standards/database.md))
 - Schema changes and migration backfills ([Database Migrations](standards/database-migrations.md))
+- Testing and validation ([Testing Standards](standards/testing.md))
+- Security-sensitive design, implementation, and review ([Security Standards](standards/security.md))
 
 ## Resource Policy
 
