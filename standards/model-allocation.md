@@ -17,7 +17,7 @@ Learning Mode is the default for practicing agentic engineering within a ChatGPT
 | QA Engineer | gpt-6.2-sol | medium |
 | Code Reviewer | gpt-6.2-sol | medium |
 | Security Reviewer | gpt-6.2-sol | high |
-| UI Visual Reviewer | gpt-6.1-terra | medium |
+| UI Visual Reviewer | gpt-6.2-sol | medium |
 | Codebase Explorer | gpt-6-luna | low |
 | Documentation Assistant | gpt-6-luna | low |
 
