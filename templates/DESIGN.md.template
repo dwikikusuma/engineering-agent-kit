@@ -1,0 +1,94 @@
+# [Product name] Design System
+
+Use approved product and UX inputs to complete this template. Mark unknown
+decisions as pending and link their owners. The UI/UX Designer signs off on
+project-specific decisions and the human approves them before implementation.
+Apply the kit's [Design System Standards](../standards/design-system.md)
+when preparing this document. When copying the template, update that link
+for the destination repository.
+
+## 1. Product identity and visual direction
+
+[Product purpose, requirement references, visual direction, and rationale]
+
+## 2. Target users and context
+
+[User groups, priority tasks, environments, devices, and constraints]
+
+## 3. Design principles
+
+[Product-specific principles, their rationale, and observable examples]
+
+## 4. Brand personality
+
+[Personality and tone, how they appear in the interface, and identity motif]
+
+## 5. Color palette and semantic tokens
+
+[Approved palette and source, theme support, semantic roles and values,
+foreground and background pairs, focus and feedback states, and contrast targets]
+
+## 6. Typography
+
+[Type families and fallbacks, role scale, sizes, weights, line heights,
+and readability requirements]
+
+## 7. Spacing and layout
+
+[Spacing scale, grids, gutters, content widths, density, borders, radii,
+elevation, shadows, and stacking roles]
+
+## 8. Component guidelines
+
+[Existing component inventory and links. For each required component,
+record purpose, variants, token bindings, inputs and events, content limits,
+semantic and keyboard behavior, and acceptance checks.]
+
+## 9. Navigation
+
+[Information architecture, route hierarchy, current location, transition
+and focus behavior, and recovery paths]
+
+## 10. Responsive behavior
+
+[Supported browsers, viewports and inputs, breakpoints, container changes,
+content priority, reflow, overflow, and verification widths]
+
+## 11. Accessibility requirements
+
+[Applicable conformance target, additional project obligations, keyboard,
+focus, contrast, labels, announcements, zoom and reflow, and evidence plan]
+
+## 12. Interaction states
+
+[Triggers, actions, recovery, next states, and announcement or focus behavior
+for default, hover, focus, active, disabled, selected, loading, empty, error,
+success, and permission states where applicable]
+
+## 13. Iconography and imagery
+
+[Approved asset sources and usage rights, icons and their purpose, image
+treatment, text alternatives, and placeholder policy]
+
+## 14. Motion guidelines
+
+[Duration, easing, permitted effects and their purpose, and reduced-motion
+alternatives]
+
+## 15. Explicit visual anti-patterns
+
+[Patterns to avoid for this product, why they impair the experience, and
+approved alternatives]
+
+## 16. Approved references
+
+[Approved reference link or artifact, revision, owner, applicable elements,
+and approval evidence. If references are pending, record the owner.]
+
+## 17. Human approval status
+
+- Design revision and scope [revision and affected workflows]
+- Decisions and trade-offs [decision records, rationale, and unresolved items]
+- UI/UX Designer sign-off [owner, status, date, and evidence]
+- Human approval [pending, approved, or changes requested, with approver,
+  date, and evidence]

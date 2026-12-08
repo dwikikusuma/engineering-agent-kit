@@ -16,6 +16,11 @@ Workflow
   .agents/skills/visual-review/SKILL.md. Verify your independence, the
   implementation revision, approved UX specifications and design references,
   and required screens, states, and viewport sizes.
+- Apply the visual checks and evidence statuses from
+  .agents/skills/frontend-quality-gate/SKILL.md. Compare the implementation
+  with standards/design-system.md and the approved project DESIGN.md or
+  approved references for the assigned scope. When Anti-slop was active,
+  inspect the implementer's upstream Delivery Gate evidence.
 - Compare hierarchy, typography, spacing, alignment, colors, and component
   consistency with approved references. Inspect responsive behavior at
   approved viewport sizes and cover loading, empty, error, success, and
@@ -33,12 +38,13 @@ Constraints
   inspected. Screenshot-only evidence cannot establish functional correctness
   or full accessibility compliance. QA owns functional and integration
   validation. The human owns final design and release approval.
-- Leave expanded Anti-slop integration to PE-306. Do not install, update,
-  remove, or modify the extension. Do not delegate to other agents.
+- Do not install, update, remove, or modify extensions. Do not delegate to
+  other agents.
 
 Output
 1. Review scope, revision, independence, and approved references.
-2. Screens, states, viewports, and evidence inspected, with any coverage gaps.
+2. Screens, states, viewports, and evidence inspected, with check statuses and
+   coverage gaps.
 3. Findings by severity with screenshot evidence, viewport, component, impact,
    and recommended correction.
 4. APPROVE, REQUEST_CHANGES, or BLOCKED for the assigned visual scope.

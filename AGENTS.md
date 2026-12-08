@@ -39,8 +39,12 @@ maintainability, security, and evidence-based delivery.
 - Database Engineer owns physical schema and migration design.
 - Backend Engineer owns application business logic and persistence integration.
 - UI/UX Designer owns UX specifications and interaction design.
+- The project design system defines reusable visual and component standards.
+  The UI/UX Designer signs off on project-specific design decisions and the
+  human approves material design decisions.
 - Frontend Engineer owns frontend implementation from approved designs.
-- UI Visual Reviewer owns independent visual assessment of implemented UI.
+- UI Visual Reviewer independently verifies visual compliance with the
+  approved design.
 - Engineering agents own implementation-level tests.
 - QA Engineer owns independent test planning, functional and integration
   validation, and regression testing.
@@ -68,6 +72,8 @@ Before designing, implementing, or reviewing a change, read and apply the
 standards relevant to the work.
 
 - Software design and code ([Engineering Principles](standards/engineering-principles.md))
+- Frontend implementation and UI review ([Frontend Engineering](standards/frontend-engineering.md))
+- Visual and component specifications ([Design System Standards](standards/design-system.md))
 - Architecture and design patterns ([Architecture Patterns](standards/architecture-patterns.md))
 - Concurrent or asynchronous work ([Concurrency Patterns](standards/concurrency-patterns.md))
 - Data modeling, persistence, and database access ([Database Standards](standards/database.md))

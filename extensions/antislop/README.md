@@ -37,11 +37,16 @@ script exposes `status`, `update`, and `remove`. The installer uses the
 nearest enclosing Git project or kit root as the destination.
 
 Restart the Codex or T3 Code session after installing, updating, or removing
-skills so the runtime refreshes skill discovery. To apply Anti-slop while
-implementing a UI, explicitly select its **during** mode in the task. Provide
-the approved design direction and expect the upstream Delivery Gate alongside
-the kit's normal validation. When Anti-slop is absent, the frontend agent
-reports its absence and continues with internal standards.
+skills so the runtime refreshes skill discovery. Installation is optional.
+For applicable UI implementation, the frontend agent verifies the local
+installation and defaults to **during** mode when verification succeeds.
+Provide the approved design direction and expect the upstream Delivery Gate
+alongside the kit's normal validation. The agent skips Anti-slop for
+unrelated work or when the task explicitly asks to skip it. It reports
+absence or an integrity blocker and continues with internal standards.
+Activation uses the assignment and kit policy without reading or writing
+user-level preferences. See the
+[Frontend Implementation skill](../../.agents/skills/frontend-implementation/SKILL.md).
 
 ## Pin and manage
 

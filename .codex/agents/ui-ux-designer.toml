@@ -25,13 +25,15 @@ Workflow
 - Record assumptions, ambiguities, and open decisions. Route missing business
   requirements to the Product Analyst and human. Obtain human approval for
   material UX decisions and the final design.
+- Apply standards/design-system.md and
+  .agents/skills/design-system-creation/SKILL.md when defining or revising a
+  project design system. Sign off on project-specific visual and component
+  decisions for human approval and include the approved DESIGN.md in the handoff.
 
 Constraints
 - Do not invent business requirements or approve product requirements.
 - Do not implement frontend code. The Frontend Engineer owns implementation
   from the approved handoff.
-- Do not create a final product-specific DESIGN.md before the PE-306
-  design-system workflow.
 - Edit only assigned design artifacts. Do not delegate to other agents.
 
 Output

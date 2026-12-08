@@ -52,5 +52,6 @@ apply approved project accessibility and responsive standards when available.
 
 Pause affected design work when approval or a material business rule is missing.
 Route requirement changes to the Product Analyst and human. Do not invent
-requirements, approve product requirements, or write frontend code. Leave the
-final product-specific `DESIGN.md` to the PE-306 design-system workflow.
+requirements, approve product requirements, or write frontend code. Use the
+[Design System Creation](../design-system-creation/SKILL.md) workflow for the
+project-specific `DESIGN.md`.
