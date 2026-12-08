@@ -104,10 +104,27 @@ edges without clear acceptance conditions before scheduling. A blocking
 edge names the required accepted artifact, its revision or identity, and any
 gate. A review consumes the candidate submission. Its verdict is a
 prerequisite of the release gate. Remediation adds new downstream nodes
-with new task IDs. A conditional edge names its trigger, evidence, and
-decision owner.
-Record why a false condition is inapplicable. An unresolved condition blocks
-work when it may affect authorization or correctness.
+with new task IDs.
+
+For each conditional prerequisite, name its trigger and the decision owner
+authorized by the task contract and governing policy. Record the decision,
+rationale, evidence, and scope against the pinned input or candidate
+revision. Use these applicability states.
+
+| State | Effect on dependent work |
+| --- | --- |
+| `APPLICABLE` | The trigger is met. Wait for the required artifact, verdict, or approval and verify its acceptance conditions. |
+| `NOT_APPLICABLE` | The authorized decision owner has documented evidence and rationale that the trigger is false for this scope and revision. Omit the conditional prerequisite from fan-in. |
+| `UNRESOLVED` | Applicability is unknown, disputed, or lacks a current, authorized decision with supporting evidence. Hold the dependent work until resolved. |
+
+An absent or stale artifact for an applicable dependency leaves it
+unsatisfied. Use `NOT_APPLICABLE` only for a false trigger. Required QA,
+Security, independent database migration review, and human approvals remain
+mandatory wherever the governing policy requires them. Recheck
+applicability against the pinned candidate if the original decision used an
+earlier input revision, and re-evaluate it when scope, revision, or evidence
+changes. At fan-in, verify that every applicable mandatory input and every
+exclusion decision is valid for the work proceeding.
 
 Run sequentially where a task needs an earlier result. Independent tasks have
 satisfied prerequisites and can execute without consuming each other's

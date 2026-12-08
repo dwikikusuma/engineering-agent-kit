@@ -3,8 +3,13 @@
 Each graph shows prerequisite edges. Record actual scope and approvals with
 the [task template](../templates/TASK.md.template) and apply the
 [Orchestration Standard](../standards/agent-orchestration.md). Assign only
-the specialists whose work the change requires. Every join requires all
-applicable inputs for the same target version.
+the specialists whose work the change requires. A labeled arrow shows a
+conditional prerequisite. Resolve its trigger before proceeding with
+dependent work. Use `NOT_APPLICABLE` to omit a branch only after the
+authorized decision owner records why its trigger is false, with evidence
+for the relevant scope and revision. An `UNRESOLVED` trigger holds the
+dependent work. Every join waits for all applicable mandatory inputs for
+the same target version.
 
 ## New feature — Save a draft checkout
 
@@ -15,32 +20,35 @@ flowchart TD
     requirements["Product Analyst requirements"] --> requirements_approval["Human requirements approval"]
     requirements_approval --> architecture["Architect design"]
     architecture --> architecture_approval["Human architecture and API contract approval"]
-    architecture_approval --> schema["Database Engineer schema design if needed"]
-    schema --> schema_approval["Human schema approval"]
-    schema_approval --> migration["Database Engineer migration artifact"]
+    architecture_approval -->|schema change| schema["Database Engineer schema design"]
+    schema -->|schema change| schema_approval["Human schema approval"]
+    architecture_approval -->|migration required| migration["Database Engineer migration artifact"]
+    schema_approval -->|schema change| migration
     architecture_approval --> backend["Backend implementation"]
-    migration --> backend
+    migration -->|migration required| backend
     architecture_approval --> ux["UI/UX design"]
     ux --> ux_approval["Human UX approval"]
     ux_approval --> frontend["Frontend implementation"]
     architecture_approval --> frontend
     backend --> candidate["Integrated candidate C1, pinned revision"]
     frontend --> candidate
-    migration --> candidate
+    migration -->|migration required| candidate
     candidate --> qa["QA results for C1"]
     candidate --> review["Independent Code Reviewer verdict for C1"]
-    candidate --> other_checks["Other applicable reviews and migration evidence for C1"]
+    candidate --> other_checks["Other applicable reviews for C1"]
+    candidate -->|migration required| migration_checks["Required migration review and operational evidence for C1"]
     candidate --> release["Human release gate for C1"]
     qa --> release
     review --> release
     other_checks --> release
+    migration_checks -->|migration required| release
 ```
 
 | Owner | Handoff and dependency |
 | --- | --- |
 | Product Analyst | Acceptance criteria for save and resume behavior and any open business decisions. Human approves before affected design proceeds. |
 | Architect | Application boundaries, logical draft contract and API behavior for human approval. |
-| Database Engineer | Physical schema, compatibility and recovery plan, and versioned migration if new storage is needed. Obtain material schema approval before affected authoring. Route execution through the migration workflow below. |
+| Database Engineer | Physical schema when it changes, and a versioned migration with compatibility and recovery plans when a migration is required. Obtain material schema approval before affected authoring. Route execution through the migration workflow below. |
 | Backend Engineer | Service diff and contract tests. Wait for relevant approved contracts and any schema artifacts needed for persistence integration. |
 | UI/UX Designer | Approved interaction and state specifications, including resume, empty and expiry states if required. |
 | Frontend Engineer | UI diff and frontend evidence. Wait for approved UX and the approved API contract. Integration waits for backend output. |
@@ -53,6 +61,17 @@ if backend prerequisites are met. Frontend can work to the approved API
 contract before the backend build is ready if writer isolation and
 independence are verified. QA and code review can overlap on a pinned
 revision. Schedule any other required checks within the same two-slot limit.
+
+In this example, the human approving the architecture confirms whether
+the feature changes the schema and whether it requires a migration. A
+schema change triggers schema approval and a migration. A data-only
+migration, such as a backfill, triggers the migration path alone. When the
+approved scope confirms no migration is needed, record `NOT_APPLICABLE`
+with the scope evidence and proceed with Backend and integration without a
+migration artifact. When a migration is required, Backend and integration
+wait for the artifact and release waits for matching independent migration
+review and operational evidence. Recheck both applicability decisions
+against the pinned candidate.
 
 If a draft lifetime rule is unclear, route it through the Product Analyst
 and human and block affected design. When a review returns
@@ -99,12 +118,12 @@ flowchart TD
     test_auth --> test_run["DevOps synthetic migration and recovery tests"]
     candidate --> test_run
     test_run --> test_evidence["Verified test and recovery evidence for M1"]
-    test_evidence --> qa["QA evidence for M1 if required"]
-    test_evidence --> security["Independent Security evidence for M1 if required"]
+    test_evidence -->|independent QA required| qa["QA evidence for M1"]
+    test_evidence -->|independent Security required| security["Independent Security evidence for M1"]
     candidate --> db_review["Independent Database Engineer verdict for M1"]
     test_evidence --> db_review
-    qa --> db_review
-    security --> db_review
+    qa -->|independent QA required| db_review
+    security -->|independent Security required| db_review
     candidate --> target_auth["Separate human execution authorization for M1 on the named target"]
     test_evidence --> target_auth
     db_review --> target_auth
@@ -119,9 +138,14 @@ isolated test database with synthetic drafts, within the authorized
 operations and recovery scope. The test gate requires the plan and test
 prerequisites. The results feed independent review.
 
-Where required, collect QA and Security evidence in parallel within two
-slots if isolation permits. Assign an independent `database` specialist
-who did not contribute to M1. The reviewer applies
+Resolve independent QA and Security applicability separately for M1.
+Use the approved validation scope for QA and the security impact assessment
+for Security, including any effect on authorization, grants, or tenant
+isolation. Record the authorized scope decision owner for each in the task
+contract. A confirmed false trigger with documented rationale and evidence
+permits `NOT_APPLICABLE`. Collect every required result for M1, in parallel
+within two slots if isolation permits. Assign an independent `database`
+specialist who did not contribute to M1 in every case. The reviewer applies
 [Migration Review](../.agents/skills/migration-review/SKILL.md) to M1
 and the corresponding test, recovery and applicable independent evidence.
 

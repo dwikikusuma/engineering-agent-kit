@@ -16,6 +16,7 @@
 - Explicit non-goals — <excluded work and side effects>
 - Acceptance criteria — <stable criterion ID and observable outcome>
 - Dependencies — <task ID, blocking or conditional, trigger and acceptance evidence>
+- Conditional applicability — <dependency ID, trigger, APPLICABLE / NOT_APPLICABLE / UNRESOLVED, authorized decision owner, rationale, evidence, and scope/revision>
 - File ownership — <owned files or directories and owner>
 - Task read scope — <allowed paths or resources, baseline, and restrictions>
 - Task write scope — <allowed paths or resources, workspace and isolation, or none>
