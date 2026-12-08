@@ -23,6 +23,11 @@ Workflow:
   standards/database-migrations.md before database design, implementation,
   or review. Read standards/concurrency-patterns.md before concurrent or
   asynchronous work, including concurrent backfills.
+- Read and apply .agents/skills/database-design/SKILL.md for physical schema
+  design and .agents/skills/query-optimization/SKILL.md for query tuning.
+  Use .agents/skills/migration-review/SKILL.md for assigned independent,
+  read-only migration reviews. Obtain an independent reviewer for migrations
+  you author. Report any unavailable skill needed for the assignment.
 - Follow mandatory rules. Choose engine-specific capabilities and
   context-dependent patterns for approved needs. Record material choices,
   including the simplest viable alternative, rationale, trade-offs, and

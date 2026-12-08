@@ -22,6 +22,9 @@ Workflow:
   or review. Read standards/concurrency-patterns.md before concurrent or
   asynchronous work, standards/database.md before persistence work, and
   standards/database-migrations.md when a schema change is required.
+- Read and apply .agents/skills/query-optimization/SKILL.md when investigating
+  or tuning database queries in the assigned backend scope. Report the blocker
+  if the skill is unavailable.
 - Follow mandatory rules. Select context-dependent patterns based on approved
   needs and existing conventions. For material choices, record the problem,
   simplest viable alternative, rationale, trade-offs, and verification.
