@@ -27,6 +27,31 @@ class CredentialRegressionTests(unittest.TestCase):
 
     def test_staged_canaries_and_identity_guard(self):
         output = io.StringIO()
+        pid, start, namespace = 123, 45, "pid:[1]"
+        open_file = os.open
+
+        def open_fixture(path, *args, **kwargs):
+            if path == f"/proc/{pid}":
+                if process.terminate.called:
+                    raise FileNotFoundError(errno.ENOENT, "synthetic process exited")
+                path = self.root
+            return open_file(path, *args, **kwargs)
+
+        def read_fixture(_directory, name, _limit):
+            if name == "stat":
+                fields = ["S"] + ["0"] * 18 + [str(start)]
+                return f"{pid} ({launcher.name}) {' '.join(fields)}".encode("ascii")
+            self.assertEqual(name, "environ")
+            return fixture.ENV_KEY.encode("ascii") + b"=" + fixture.MARKER + b"\0"
+
+        launcher = self.root / "pc-0123456789ab"
+        popen = self.enterContext(patch.object(fixture.subprocess, "Popen"))
+        process = popen.return_value.__enter__.return_value
+        process.pid = pid
+        self.enterContext(patch.object(fixture.secrets, "token_hex", return_value="0123456789ab"))
+        self.enterContext(patch.object(fixture.os, "open", side_effect=open_fixture))
+        self.enterContext(patch.object(fixture.os, "readlink", return_value=namespace))
+        self.enterContext(patch.object(fixture, "proc_read", side_effect=read_fixture))
 
         def check_ready(_seconds):
             ready = json.loads(output.getvalue())
@@ -62,9 +87,13 @@ class CredentialRegressionTests(unittest.TestCase):
         self.assertEqual(post, {"event": "POST", "positive_control": True})
         self.assertNotIn(fixture.MARKER.decode(), output.getvalue())
         self.assertFalse(self.root.exists())
-        self.assertNotEqual(fixture.process_result(
+        popen.assert_called_once_with([str(launcher), "40"],
+                                      env={fixture.ENV_KEY: fixture.MARKER.decode("ascii")},
+                                      start_new_session=True)
+        process.terminate.assert_called_once_with()
+        self.assertEqual(fixture.process_result(
             ready["pid"], ready["start"], ready["holder"], ready["pid_namespace"]),
-            ("environment", "marker-match"))
+            ("pin", "ENOENT"))
 
     def test_refuses_existing_fixture_and_linked_target(self):
         self.root.mkdir()

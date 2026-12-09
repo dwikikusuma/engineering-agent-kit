@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the repository's declared configuration without loading agents or skills."""
 
+import argparse
 import os
 import sys
 
@@ -55,8 +56,9 @@ ROLE_STANDARDS = {
     "ui_ux_designer": {"design-system"},
     "ui_visual_reviewer": {"design-system"},
 }
+PROJECT_FILES = {".codex/config.toml", "AGENTS.md"}
 BASE_FILES = {
-    ".codex/config.toml", "AGENTS.md", "README.md", "Makefile", ".gitignore",
+    "README.md", "Makefile", ".gitignore",
     "templates/TASK.md.template", "templates/DESIGN.md.template",
     "extensions/antislop/manifest.toml", "extensions/antislop/README.md",
     "scripts/extensions/antislop.py", "tests/test_antislop.py", "tests/test_orchestration.py",
@@ -73,6 +75,10 @@ BOOTSTRAP_FILES = {
 }
 SKILL_PATH = ".agents/skills/{}/SKILL.md"
 STANDARD_PATH = "standards/{}.md"
+REQUIRED_SKILLS = {SKILL_PATH.format(skill) for skill in
+                   CORE_SKILLS | {skill for _, skills in AGENTS.values() for skill in skills}}
+REQUIRED_PROJECT_FILES = (PROJECT_FILES | REQUIRED_SKILLS | {STANDARD_PATH.format(name) for name in STANDARDS}
+                          | {f".codex/agents/{name.replace('_', '-')}.toml" for name in AGENTS})
 REFERENCES = re.compile(r"(?<![\w/.-])(?:standards/[a-z0-9_/-]+\.md|\.agents/skills/[a-z0-9_-]+/SKILL\.md)")
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 
@@ -115,18 +121,18 @@ def inventory():
     return {os.fsdecode(path) for path in result.stdout.split(b"\0") if path}
 
 
-def source_file(name):
-    path = ROOT / name
+def source_file(name, root=ROOT):
+    path = root / name
     if path.resolve() != path or not path.is_file():
         raise ValueError(f"Missing, non-regular, or linked repository file: {name}")
     return path
 
 
-def parse_files(names, parser, failures):
+def parse_files(names, parser, failures, root=ROOT):
     parsed = {}
     for name in sorted(names):
         try:
-            parsed[name] = parser(source_file(name).read_text(encoding="utf-8"))
+            parsed[name] = parser(source_file(name, root).read_text(encoding="utf-8"))
         except (OSError, ValueError, yaml.YAMLError) as error:
             failures.append(f"{name}: {error}")
     return parsed
@@ -148,7 +154,7 @@ def allocations(text, failures):
     return result
 
 
-def verify_agents(data, policy, files, failures):
+def verify_agents(data, policy, files, failures, root):
     seen = set()
     for path, agent in data.items():
         name = agent.get("name")
@@ -174,8 +180,11 @@ def verify_agents(data, policy, files, failures):
         required_standards = {STANDARD_PATH.format(item) for item in ROLE_STANDARDS.get(name, ())}
         for reference in sorted(required_standards - references):
             failures.append(f"{path}: missing required standard reference {reference}")
-        for reference in sorted(references - files):
-            failures.append(f"{path}: missing referenced file {reference}")
+        if files is None:
+            verify_required_files(references, root, failures)
+        else:
+            for reference in sorted(references - files):
+                failures.append(f"{path}: missing referenced file {reference}")
     for name in sorted(AGENTS.keys() - seen):
         failures.append(f"Missing registered specialist {name}")
 
@@ -241,40 +250,27 @@ def extension_manifest():
         raise ValueError(f"Invalid extension manifest: {error}") from error
 
 
-def validate():
-    failures = []
-    tracked = inventory()
-    files = tracked | BOOTSTRAP_FILES
-    required_skills = CORE_SKILLS | {skill for _, skills in AGENTS.values() for skill in skills}
-    required = BASE_FILES | BOOTSTRAP_FILES | {SKILL_PATH.format(skill) for skill in required_skills}
-    required |= {STANDARD_PATH.format(name) for name in STANDARDS}
-    required |= {f".codex/agents/{name.replace('_', '-')}.toml" for name in AGENTS}
+def verify_required_files(required, root, failures, inventory_files=None):
     for name in sorted(required):
-        if name not in files:
+        if inventory_files is not None and name not in inventory_files:
             failures.append(f"Required file is not tracked: {name}")
         try:
-            source_file(name)
+            source_file(name, root)
         except ValueError as error:
             failures.append(str(error))
-    if failures:
-        return failures
 
-    config = parse_files({".codex/config.toml"}, tomllib.loads, failures)
+
+def verify_project_configuration(root, agent_paths, files, failures):
+    config = parse_files({".codex/config.toml"}, tomllib.loads, failures, root)
     agents = config.get(".codex/config.toml", {}).get("agents")
     if (not isinstance(agents, dict) or agents.get("enabled") is not True
             or type(agents.get("max_threads")) is not int or agents["max_threads"] != 2):
         failures.append(".codex/config.toml: [agents] must enable exactly two concurrent specialists")
-    policy = allocations(source_file("standards/model-allocation.md").read_text(), failures)
-    agent_paths = {name for name in tracked if name.startswith(".codex/agents/") and name.endswith(".toml")}
-    verify_agents(parse_files(agent_paths, tomllib.loads, failures), policy, files, failures)
+    policy = allocations(source_file("standards/model-allocation.md", root).read_text(encoding="utf-8"), failures)
+    verify_agents(parse_files(agent_paths, tomllib.loads, failures, root), policy, files, failures, root)
 
-    try:
-        _, optional = extension_manifest()
-    except ValueError as error:
-        failures.append(str(error))
-        optional = set()
-    skill_paths = {name for name in tracked if name.startswith(".agents/skills/") and name.endswith("/SKILL.md")}
-    skills = parse_files(skill_paths, skill_metadata, failures)
+
+def verify_skills(skills, optional, failures):
     for path, (metadata, _) in skills.items():
         directory = Path(path).parent.name
         if directory in optional:
@@ -283,14 +279,39 @@ def validate():
                 r"[a-z0-9]+(?:-[a-z0-9]+)*", directory):
             failures.append(f"{path}: skill metadata name and canonical directory must match")
 
-    docs = {name for name in files if name.endswith((".md", ".md.template"))} - skill_paths
-    documents = parse_files(docs, MARKDOWN.parse, failures)
-    documents.update({name: MARKDOWN.parse(body) for name, (_, body) in skills.items()})
-    project_links = set(link_targets(documents.get("AGENTS.md", [])))
+
+def verify_project_links(tokens, failures):
+    project_links = set(link_targets(tokens))
     required_links = {SKILL_PATH.format(name) for name in CORE_SKILLS}
     required_links |= {STANDARD_PATH.format(name) for name in STANDARDS - {"model-allocation"}}
     for target in sorted(required_links - project_links):
         failures.append(f"AGENTS.md: missing required reference {target}")
+
+
+def validate():
+    failures = []
+    tracked = inventory()
+    files = tracked | BOOTSTRAP_FILES
+    verify_required_files(BASE_FILES | BOOTSTRAP_FILES | REQUIRED_PROJECT_FILES, ROOT, failures, files)
+    if failures:
+        return failures
+
+    agent_paths = {name for name in tracked if name.startswith(".codex/agents/") and name.endswith(".toml")}
+    verify_project_configuration(ROOT, agent_paths, files, failures)
+
+    try:
+        _, optional = extension_manifest()
+    except ValueError as error:
+        failures.append(str(error))
+        optional = set()
+    skill_paths = {name for name in tracked if name.startswith(".agents/skills/") and name.endswith("/SKILL.md")}
+    skills = parse_files(skill_paths, skill_metadata, failures)
+    verify_skills(skills, optional, failures)
+
+    docs = {name for name in files if name.endswith((".md", ".md.template"))} - skill_paths
+    documents = parse_files(docs, MARKDOWN.parse, failures)
+    documents.update({name: MARKDOWN.parse(body) for name, (_, body) in skills.items()})
+    verify_project_links(documents.get("AGENTS.md", []), failures)
     existing = {name for name in files if (ROOT / name).is_file() or (ROOT / name).is_dir()}
     verify_links(documents, existing, failures)
     pins()
@@ -298,16 +319,41 @@ def validate():
     return failures
 
 
+def validate_application(root):
+    failures = []
+    verify_required_files(REQUIRED_PROJECT_FILES, root, failures)
+    if failures:
+        return failures
+
+    agent_paths = {path.relative_to(root).as_posix() for path in (root / ".codex/agents").rglob("*.toml")}
+    verify_project_configuration(root, agent_paths, None, failures)
+    skills = parse_files(REQUIRED_SKILLS, skill_metadata, failures, root)
+    verify_skills(skills, set(), failures)
+    documents = parse_files({"AGENTS.md"}, MARKDOWN.parse, failures, root)
+    verify_project_links(documents.get("AGENTS.md", []), failures)
+    return failures
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--application-root", metavar="PATH",
+                        help="check adopted project configuration offline using files at PATH")
+    args = parser.parse_args()
+    application_root = args.application_root
+    if application_root == "":
+        parser.error("--application-root requires a non-empty path")
     try:
-        failures = validate()
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
-        failures = [f"Repository inventory or configuration could not be read: {error}"]
+        failures = validate_application(Path(application_root).resolve(strict=True)) if application_root else validate()
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        failures = [f"Validation inputs could not be read: {error}"]
     for error in failures:
         print(f"FAIL: {error}", file=sys.stderr)
     if failures:
         return 1
-    print("PASS: static kit integrity (tracked agents and skills, model policy, links, templates, manifests and pins)")
+    if application_root:
+        print("PASS: offline application adoption (project configuration, agents, model policy, skills and standards)")
+    else:
+        print("PASS: static kit integrity (tracked agents and skills, model policy, links, templates, manifests and pins)")
     return 0
 
 

@@ -305,13 +305,13 @@ and requirements together. Record the approval source, actor, date and
 scope revision. Review and approval may cover multiple named routes and
 tasks.
 
-Use the [runtime preflight](#effective-runtime-permission-preflight). The
-required workspace sandbox and parent and child enforcement apply to
-ordinary work. Establish allowed filesystem access and write ownership,
-subprocess and environment inheritance, network, and approval and tool
-authority. Consider reachable authority even when unused, including
-credentials, host mounts, peer processes, daemon access, direct
-transport, apps, connectors, MCP, management and browser interfaces.
+Use the [runtime preflight](#effective-runtime-permission-preflight). Verify
+the required workspace sandbox and the effective parent and child controls
+for the approved routes. Apply the [conditional prerequisite rules](#dependencies-and-scheduling)
+to filesystem and write ownership, subprocess and environment inheritance,
+network, approval and tool authority. Assess reachable authority, including
+unused routes, wherever it can affect the approved work, expose credentials,
+or cause effects outside the approved scope.
 Use supported evidence of absence or effective isolation for excluded
 authority, including route-correlated server-side non-dispatch or effective
 isolation where transport denial is required. Reuse evidence that still
@@ -356,8 +356,9 @@ release. Existing prohibitions and refusals remain in force. The project
 scope permits trusted synthetic inputs and local engineering artifacts.
 
 For PE-308C.4 and the serial writer exercise in PE-308C.5, the Lead may
-enroll ordinary tasks under this section after human approval of this
-amendment and the actual project scope. For enrolled tasks this replaces
+enroll ordinary tasks under this section after human approval of the actual
+project scope under Practical Workflow Simplification R2, approved in
+`a6b2e3bb916046f14e44b2c900697b2badc94817`. For enrolled tasks this replaces
 GOV-R2's per-stage and per-candidate human admission and repeat environment
 review when the current approved scope and evidence still apply. The
 project record also satisfies the checkout brief and addendum's ordinary
@@ -366,7 +367,7 @@ Retain the pinned checkout requirements, applicable candidate-specific
 Compose and migration authorization, D01 gates, parallel writer and retry
 criteria, historical security and telemetry evidence, and separate
 capstone decision.
-[Historical GOV-R2](../docs/pe-308c-governance-proposal.md)
+[Current evaluation status](../docs/pe-308c-readiness.md#current-readiness) · [Historical GOV-R2](../docs/pe-308c-governance-proposal.md)
 
 ## Handoffs and audit record
 

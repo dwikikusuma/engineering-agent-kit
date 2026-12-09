@@ -1,14 +1,15 @@
 .DEFAULT_GOAL := help
 PROFILE ?= default
-export PROFILE
+export PROFILE APPLICATION_ROOT
 
-.PHONY: help setup validate test verify bootstrap-user antislop-install antislop-status antislop-update antislop-remove check-python
+.PHONY: help setup validate validate-adoption test verify bootstrap-user antislop-install antislop-status antislop-update antislop-remove check-python
 
 help:
 	@printf '%s\n' \
 		'make help                              Show available commands' \
 		'make setup                             Check prerequisites and validate the local kit' \
 		'make validate                          Run static repository integrity checks' \
+		'make validate-adoption APPLICATION_ROOT=/path/to/app  Check adopted project configuration offline' \
 		'make test                              Run the complete automated test suite' \
 		'make verify                            Verify the current environment read-only' \
 		'make bootstrap-user                    Prepare the non-root account and pinned runtimes' \
@@ -27,6 +28,9 @@ setup: check-python
 
 validate: check-python
 	@python3 -B -E -s scripts/setup/validate-kit.py
+
+validate-adoption: check-python
+	@python3 -B -E -s scripts/setup/validate-kit.py --application-root "$$APPLICATION_ROOT"
 
 test: check-python
 	@python3 -B -E -s -m unittest discover -s tests

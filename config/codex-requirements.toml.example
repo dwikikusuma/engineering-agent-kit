@@ -1,4 +1,4 @@
-# Merge under administrator change control. Replace the example home path
-# with the exact protected directory reported by the synthetic fixture.
+# Merge under administrator change control. Replace the illustrative value
+# with the exact absolute path approved for the managed read denial.
 [permissions.filesystem]
 deny_read = ["/home/example/.engineering-kit-credential-test/protected"]

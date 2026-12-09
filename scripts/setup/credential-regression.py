@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage and inspect synthetic Linux credential canaries."""
+"""Stage and inspect synthetic Linux canaries for scoped runtime acceptance."""
 
 import argparse
 import errno

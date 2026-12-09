@@ -441,5 +441,60 @@ class IntegrityTests(unittest.TestCase):
         self.assert_failure("Invalid extension manifest")
 
 
+class ApplicationAdoptionTests(unittest.TestCase):
+    def setUp(self):
+        fixture = self.enterContext(tempfile.TemporaryDirectory())
+        self.root = Path(fixture) / "application directory"
+        self.root.mkdir()
+        for directory in (".codex", ".agents/skills", "standards"):
+            shutil.copytree(ROOT / directory, self.root / directory,
+                            ignore=shutil.ignore_patterns("antislop*"))
+        shutil.copyfile(ROOT / "AGENTS.md", self.root / "AGENTS.md")
+
+    def validate(self):
+        return subprocess.run(
+            [sys.executable, "-B", "-E", "-s", str(SETUP / "validate-kit.py"),
+             "--application-root", str(self.root)], cwd=self.root, text=True,
+            env={"PATH": ""}, capture_output=True, check=False)
+
+    def test_make_accepts_project_without_git_readme_or_bootstrap(self):
+        result = subprocess.run(["make", "validate-adoption", f"APPLICATION_ROOT={self.root}"],
+                                cwd=ROOT, text=True, capture_output=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("PASS: offline application adoption", result.stdout)
+        self.assertEqual({path.name for path in self.root.iterdir()},
+                         {".codex", ".agents", "standards", "AGENTS.md"})
+
+    def test_rejects_specialist_identity_model_and_reference_drift(self):
+        changes = {
+            ".codex/agents/frontend.toml": ('name = "frontend"', 'name = "backend"'),
+            ".codex/agents/qa.toml": ('model_reasoning_effort = "medium"', 'model_reasoning_effort = "low"'),
+            ".codex/agents/reviewer.toml": (".agents/skills/code-review/SKILL.md", "code review"),
+            ".codex/agents/backend.toml": ("standards/database.md", "the database guidance"),
+            "AGENTS.md": ("(standards/security.md)", "(security.md)"),
+        }
+        for name, (old, new) in changes.items():
+            path = self.root / name
+            content = path.read_text()
+            self.assertIn(old, content)
+            path.write_text(content.replace(old, new))
+        result = self.validate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        for expected in ("duplicate specialist identity backend", "do not match the allocation policy",
+                         "missing required skill reference", "missing required standard reference",
+                         "AGENTS.md: missing required reference standards/security.md"):
+            self.assertIn(expected, result.stderr)
+
+    def test_rejects_missing_and_linked_adoption_files(self):
+        (self.root / "standards/testing.md").unlink()
+        config = self.root / ".codex/config.toml"
+        config.unlink()
+        config.symlink_to(ROOT / ".codex/config.toml")
+        result = self.validate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("Missing, non-regular, or linked repository file: .codex/config.toml", result.stderr)
+        self.assertIn("Missing, non-regular, or linked repository file: standards/testing.md", result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
