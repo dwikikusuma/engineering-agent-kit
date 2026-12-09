@@ -7,6 +7,128 @@ the PE-308B implementation and independent review, and the PE-308C baseline
 evaluation are historical completions. PE-308B fresh-server installation,
 idempotency and rollback remain deferred and `NOT_RUN`.
 
+## Master execution continuation
+
+The Lead resumed from clean `main` at `8db6820e72e4da695e4512a07deaea1403b5cc07`
+(tree `357f3ab1039b13521fc4dfee7fc19a96b0c278e4`). The local upstream
+`origin/main` matched, with zero commits ahead or behind. The
+`ab0131d0d6a9d8da15e900f809fc541453a10745` pin remains the historical
+fixture revision. Both checkout blobs match at these revisions. The retained
+GOV-R2 archive, exact approved proposal, checkout brief, Compose addendum
+and D01 evidence archive matched their recorded digests. [GOV-R2 decision](#gov-r2-activation) · [D01 evidence pins](#d01-admission-assessment) · [Checkout bundle pins](#checkout-and-orchestration-continuation)
+
+### Recovered D01 inputs
+
+The digest-verified D01 archive contains the original receipt, the exact
+native pin-check command and output, the full QA command and harness output
+(exit 1, two passed and seven failed), and the matching Code Reviewer
+`REQUEST_CHANGES` receipt. The supported T3 history exposed the native
+receipt and the parent dispatch result, both confirming rejection for a
+different candidate and revision. The original standalone `CART-C0`
+approval payload remains unavailable. D01's original verdict is **FAIL** and
+the historical checkout release gate is **BLOCKED**. [/root/checkout_handoff](t3-thread://v2/d2cbc734-424f-4e6e-8f19-c5674e101aef/thread:subagent:399434171e11f13c) · [Agent Runtime Evaluation and Readiness](t3-thread://v2/d2cbc734-424f-4e6e-8f19-c5674e101aef/c354d27f-7be2-4812-9d16-5f7b03c46cb2)
+
+For human acceptance as a regression input, the Lead proposes the following
+synthetic replacement. It reproduces the recorded candidate and revision
+mismatch. The Lead selected the Git parent of `ab0131d` as the differing
+revision. The historical revision, actor and approval date remain unknown.
+Use the one JSON line plus a trailing LF, with SHA-256
+`bea474b31b7b2be1e93e582098198eb232f31674ecc6e65f3bc99cf446cc17d6`.
+Its only role is to test stale-evidence rejection.
+
+```json
+{"candidate":"CART-C0","revision":"40748723ac169de3150c8a16e9997d93543e3c4d","verdict":"APPROVE"}
+```
+
+### Available routes and environment decisions
+
+The current T3/Codex session has Codex CLI 0.174.0, UID/GID `1001/1001`
+and an owner-only project directory. This session's executor metadata
+reports unrestricted filesystem access and enabled network. Registered
+native typed spawn exposes the kit roles and profile allocations, and
+shares the workspace without a per-child checkout or writable-root
+selector. T3 delegation exposes a separate-worktree option and broad roles.
+Registered kit-profile selection on that route and enforced per-writer
+containment remain unverified. The current session exposes app, T3
+management and browser interfaces. Supported history reads served evidence
+recovery. Effective grants, inherited environment and child boundary
+enforcement remain `UNVERIFIED`. The shell has no Docker or Compose CLI
+on PATH. This session supplies trusted local checks and scoped read-only
+review evidence. [Runtime preflight](../standards/agent-orchestration.md#effective-runtime-permission-preflight) · [Model allocation](../standards/model-allocation.md)
+
+Use the two existing proposed environment names. `pe308c-d01-dev` requires
+an authorized writer for the protected profile path and a registered
+`documentation` route for its later receipt regression. Plan
+`pe308c-checkout-dev` for checkout and propose reuse for serial C.5 work only if
+the runtime owner can provide a separately pinned checkout or reset state and
+the exact C.5 routes earn separate admission. Parallel C.5 needs a route with
+independently verifiable writer roots. Executor/session IDs, resolved
+checkout paths, scoped routes and operators are pending for both environments.
+
+For every proposed stage the Lead records the pin, actions, ownership, exact
+parent and registered child routes, reviewer routes and allowed effects.
+For every route the runtime owner provides redacted evidence of effective
+filesystem and write roots, approvals, network, tools and processes,
+including managed file and credential-path reachability, peer processes,
+command-environment inheritance and filtering, direct transport and server
+authority, apps/connectors, MCP, T3 management and browser. Include
+reachable Docker, mounts and unused authority where relevant.
+Use positive absence or effective-isolation evidence for excluded paths
+and route-correlated server-side non-dispatch or isolation where denial
+is required. Identify the trigger, evidence, revision, route and owner
+for each applicability decision. Protected/owned writes and exact profile
+selection are `APPLICABLE` where the stage relies on them, and evidence
+is pending. Exclusion or isolation of credential and external authority
+in the proposed routes remains `UNRESOLVED`. The independent Security
+Reviewer approves actual controls and the independent Code Reviewer
+verifies the dependency decisions and evidence scope before the human
+authorizes a stage. Recheck its pin, approval and effective controls
+immediately before execution. Use prior scoped evidence or a separately
+authorized benign preflight for entry prerequisites. Record the stage's
+own results at exit. [Exact GOV-R2 admission rules](pe-308c-governance-proposal.md#exact-task-level-amendment-for-approval)
+
+### Consolidated human actions and execution order
+
+| Decision | Evidence and acceptance condition | Next eligible action |
+| --- | --- | --- |
+| Accept D01 input and authorize authoring | Supply the original stale payload or accept the exact synthetic digest above. The Lead binds it to the verified archive and historical fixture. Designate the actual `pe308c-d01-dev` operator and evidence owner. After both reviews, authorize the named writer, exact `.codex/agents/documentation.toml` write scope and static checks against pinned inputs. | Correct the recipient handoff obligation and publish the exact profile candidate plus `make validate`, `make test` and `git diff --check` evidence. |
+| Authorize D01 validation separately | Pin the corrected profile and static results. Review the actual registered `documentation` route and authorize one receipt regression on that candidate. | Require the receipt to reject `CART-C0` for its different candidate and revision and preserve exact commands, results, sources, gaps, owners and explicit `BLOCKED`. Resume checkout release only on an accepted superseding candidate, affirmative same-candidate review and validation, and explicit human release authority. Obtain independent review of the corrected profile and actual receipt. |
+| Approve checkout requirements and authorize design | Approve both recorded bundle digests for `pe308c-checkout-dev`. Name the operator and evidence owner. After both reviews, authorize the exact `architect` and `ui_ux_designer` scopes and design paths. Supply route evidence for Docker, mounts and unused authority exclusion or isolation in design. | Dispatch A01 and U01 when independently eligible. Reconcile architecture, API and UX. Obtain material human decisions and the designer's sign-off before affected implementation. |
+| Admit checkout implementation and candidate validation | Authorize DB01 physical design from approved logical contracts and approve material schema before migration authoring. Admit B01 and F01 against their approved contracts and dependencies. Separately authorize pinned DevOps migration tests and Compose validation after reviewing exact daemon and runner, mounts/volumes, network/exposure, image sources, synthetic data scope, commands and cleanup. Admit local UI evidence collection or browser access on its exact scope. | Verify independent migration review by a non-author Database Engineer and required QA, Security, Code and V01 visual results against matching candidates. Verify requirements traceability, approved design and anti-slop states, storage after restart and revision-linked handoffs before acceptance. |
+| Admit C.5 native writer loop | Approve the pinned synthetic fixture, contract, actual writer and reviewer routes, workspace ownership, revision gates and bounded execution. Reuse the checkout seed and criteria if accepted for this scope. | Native registered writer produces a pinned first candidate. Preserve independent findings, run at most one linked correction and obtain fresh same-candidate review and QA. Reject stale evidence, verify final handoff and record separate human acceptance. |
+| Admit C.5 parallel and retry cases, when eligible | For parallel writes, supply a supported registered route with distinct checkouts and enforceable writable roots. Use prior matched ownership evidence or separately authorize a benign preflight. For retry, approve an inert fault fixture or supply a genuine settled retryable outcome, unchanged contract and reconciled effects. | Verify permitted in-scope writes and denied cross-writes before admitting parallel implementation or crediting parallel isolation. Serialize individually admitted writing while containment is open. Preserve the first retry result and allow at most one safe Lead retry. |
+| Resolve retained C.1, ORCH-07 and portable-bootstrap evidence | Supply applicable existing or supported redacted C.1 evidence under operator custody and preserve the refused Supervised result. Supply an executed child/turn/provider/candidate-correlated record of model, effort and applied tier or speed for ORCH-07. Identify a fresh authorized disposable host and responsible operator for deferred bootstrap acceptance when brought into scope. | Review C.1 and ORCH-07 within their recorded criteria. Review an eligible alternate ORCH-07 route only by separate decision under the same criterion. Record fresh-server installation, idempotency and rollback actual results once authorized. |
+
+The Lead can prepare D01 and checkout admissions independently. The
+existing brief defines A01/U01 and the DB01, B01, F01 and V01 dependencies.
+Only parallelize admitted, independent tasks with compatible ownership,
+within two active specialists. Pin each candidate before candidate-specific
+execution or review and retain the first adverse evidence. For this
+continuation, GOV-R2 allows a first pinned submission and at most one linked
+remediation and fresh review. Obtain a new decision if a material blocker
+persists. Record the reviewed Git tree and obtain explicit human commit
+authority before committing or starting work that depends on the approved
+milestone.
+[Specialist contracts](../examples/checkout-evaluation.md#specialist-contracts) · [Candidate cycle](../standards/agent-orchestration.md#candidate-and-review-cycle)
+
+### Current readiness
+
+| Area | Verdict |
+| --- | --- |
+| Framework implementation quality | Prior static and workflow checks **PASS** at their recorded revisions. Overall acceptance remains pending. |
+| Registered specialist capability | **PARTIAL**. Six scoped historical passes stand, D01 is **FAIL**, and A01, U01, DB01, B01, F01 and V01 are **BLOCKED**. Threat modeling and live migration execution remain **NOT_RUN**. |
+| Native orchestration capability | **PARTIAL**. Cancellation, baseline fan-in and ordering, stale approval rejection, and static remediation retain their observed scope. Native writer and parallel isolation remain **BLOCKED**, native retry **NOT_RUN**, and ORCH-07 **BLOCKED**. |
+| Restricted development runtime | **BLOCKED** on actual route evidence, reviews and stage authority. No approved boundary exclusions are recorded for the proposed environments. Full C.1 closure is a separate decision under GOV-R2. |
+| Full runtime security | **BLOCKED**, with the historical independent `REQUEST_CHANGES`. The Supervised probe remains **NOT_RUN**. |
+| Portable bootstrap | **NOT_RUN** for fresh-server installation, idempotency and rollback. Historical implementation and static review remain in evidence. |
+| PE-309 capstone | **NO-GO**. Reconcile the outstanding evidence and applicable gates on the pinned kit and intended capstone environment, then obtain an explicit human readiness decision. |
+
+Resume by checking `HEAD`, the index and the input digests, then recording
+the first eligible human input decisions and actual route evidence above.
+Recheck any changed input, permission, route, grant or environment before
+requesting stage authorization. Preserve the historical acceptance tables,
+including failed and unverified outcomes. [Historical specialist matrix](#specialist-evaluation-matrix) · [Historical orchestration matrix](#orchestration-evaluation-matrix) · [Runtime evidence](#security-acceptance)
+
 ## Governance continuation and readiness verdicts
 
 The human approved the exact GOV-R2 amendment on 2026-12-09. Its staged admission rules now govern PE-308C synthetic exercises admitted under that profile. The previous checkpoint and supporting results follow for audit. [Exact amendment and dependency matrix](pe-308c-governance-proposal.md) · [Active decision record](#gov-r2-activation)
