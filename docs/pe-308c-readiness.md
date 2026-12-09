@@ -1,5 +1,31 @@
 # PE-308C execution and readiness
 
+## Current entry points
+
+Use the [workflow standard](../standards/agent-orchestration.md)
+for active workflow rules and the [README roadmap](../README.md#roadmap)
+for the remaining work. This file preserves historical PE-308C records below,
+including wording that was current when written. Earlier continuation steps,
+proposals and status statements are historical evidence.
+
+- The exact [GOV-R2 amendment](pe-308c-governance-proposal.md) was approved
+  on 2026-12-09. Its preserved proposal still carries the pre-approval label.
+  It replaced the blanket D01 dependency on C.1 with separate scoped admission.
+- The approved Practical Workflow Simplification R2 is recorded at
+  `a6b2e3bb916046f14e44b2c900697b2badc94817`. For eligible enrolled C.4
+  and serial C.5 work, the [approved project scope](../standards/agent-orchestration.md#approved-synthetic-development-scope)
+  governs over earlier stage-by-stage instructions. Separate action gates
+  and retained case criteria still apply.
+- The prepared checkout CLI pilot remains blocked on actual route evidence
+  and the project approval. D01's original failure and the requirement for
+  an admitted native receipt regression remain. ORCH-07 is blocked on
+  execution telemetry. Full runtime security remains blocked. PE-309 is
+  NO-GO until its separate human readiness decision.
+
+---
+
+## Historical record
+
 **PE-308C is BLOCKED. PE-309 is NO-GO.** No capstone work has started.
 Repository `dwikikusuma/engineering-agent-kit`, branch `main`, approved
 baseline `ab0131d0d6a9d8da15e900f809fc541453a10745`. PE-308A, PE-308A-FU,

@@ -1,3 +1,6 @@
 [agents]
 enabled = true
 max_threads = 2
+
+[features]
+apps = false
