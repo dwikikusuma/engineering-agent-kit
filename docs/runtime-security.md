@@ -16,14 +16,14 @@ and authentication, see the [server setup guide](server-setup.md).
    project. This leaves the human's connected accounts in place.
 2. Grant trust in the provider that will open this checkout. If T3 uses its own
    provider configuration or Codex home, confirm trust and project-config origin
-   there. Start a fresh session and capture the effective T3 mode, Codex
-   sandbox, approval reviewer, and writable roots. Choose Supervised for
-   read-only review and Auto-accept edits for authorized scoped writers.
-3. Check the parent and one registered native child's tool inventories for the
-   absence of the Apps server and its tools. Confirm the registered role and
-   agent cap are still effective. Inventory is model visibility evidence.
-   Record externally configured MCP, direct App Server transport, T3
-   management and browser capabilities on separate acceptance rows.
+   there. Use an active session with the workspace sandbox and approval
+   policy in effect for the task. In T3, use Supervised for read-only review
+   and Auto-accept edits for authorized scoped writers.
+3. Confirm the session loads the project configuration and keeps app
+   connectors disabled with the registered native roles available. Check
+   separately configured tool grants when the planned work depends on their
+   restriction. Tool inventory shows model visibility. Runtime policy
+   enforces the boundary.
 
 Use the [optional standalone example](../config/codex-standalone.toml.example)
 only with the installed Codex version and approved runtime. It supplies
@@ -33,7 +33,7 @@ both profiles and enforce any credential paths and aliases applicable to the
 actual deployment. T3 can pass its own sandbox policy per turn. A standalone
 CLI result earns evidence for that route only. [Codex project configuration](https://learn.chatgpt.com/docs/config-file/config-basic) · [Permission profiles](https://learn.chatgpt.com/docs/permissions)
 
-## Local validation and runtime acceptance
+## Local validation
 
 From the kit checkout, run `make validate` for repository integrity and
 `make test` for automated tests. Use the kit's validator to check the
@@ -50,11 +50,10 @@ commit and before an application README or kit bootstrap files exist. It
 checks required kit references. The full kit link, template, manifest, and
 pin checks belong to `make validate`.
 
-`make verify` inspects the current local setup read-only. Kit integrity,
-application adoption, automated tests and setup verification each provide
-local evidence. Live runtime security acceptance depends on the actual
-environment and applicable scope under the
-[orchestration preflight](../standards/agent-orchestration.md#effective-runtime-permission-preflight).
+`make verify` inspects the current local setup read-only. Use active session
+settings and existing evidence for the controls an engineering task relies
+on. Use the advanced procedures below when a concrete workload or deployment
+risk calls for them. [Runtime controls](../standards/agent-orchestration.md#effective-runtime-permission-preflight)
 
 ## Stage a managed policy change
 
@@ -92,8 +91,8 @@ runtime's documented managed policy location and precedence. [Managed deny-read 
    the administrator reloads only the intended instance through its existing
    service manager or foreground launch. Confirm provider operation and
    specialist startup in fresh sessions, then verify the intended denial under
-   the approved runtime acceptance scope.
-5. On startup, compatibility or verification failure, hold the acceptance gate
+   the approved policy change scope.
+5. On startup, compatibility or verification failure, hold the rollout
    and restore the prior state under the approved recovery procedure. After
    success, restore the prior state for a temporary exercise. In either case,
    exclude concurrent writers across comparison and restoration. If the live
@@ -105,24 +104,18 @@ runtime's documented managed policy location and precedence. [Managed deny-read 
    policy and provider operation, and retain the private backup and redacted
    evidence under administrator custody.
 
-## Verify tool and transport boundaries
+## Investigate a tool or transport boundary
 
-Use provider-supported configuration, redacted audit evidence, and approved
-inert fixtures. Require a matched permitted control and rejected operation
-for each applicable route. Preserve scope, route, request correlation, human
-decision if applicable, and server-side dispatch or non-dispatch evidence.
-Treat model inventory, client approval rejection and server-side dispatch as
-distinct observations. If the runtime owner cannot provide a scoped fixture
-or authoritative evidence, record the route as `UNVERIFIED` and keep affected
-scope blocked. Use the [orchestration preflight](../standards/agent-orchestration.md#effective-runtime-permission-preflight)
-before admitting any workload that depends on those boundaries.
+Start with provider-supported configuration and existing redacted evidence.
+When a specific action depends on a disputed boundary, use the smallest
+authorized check that can resolve it. For an enforcement test, use an approved
+inert fixture and a matched permitted control. Distinguish model inventory,
+client approval rejection and server-side dispatch in the results. Keep the
+affected action on hold while the required control is unverified.
 
 ## Runtime tooling
 
 | Tool or record | Purpose |
 | --- | --- |
 | [Environment verifier](../scripts/setup/verify-environment.sh) and the three configuration examples above | Reusable read-only setup checks and configuration inputs. Verify effective permissions in the actual runtime. |
-| [Synthetic credential fixture](../scripts/setup/credential-regression.py) | Reusable Linux diagnostic for separately authorized runtime acceptance. Routine checks exercise the fixture as code with a mocked process boundary. |
-
-Historical procedures, one-off artifacts and findings are documented in the
-[PE-308C evaluation archive](pe-308c-evaluation-archive.md#archived-c1-synthetic-credential-regression).
+| [Synthetic credential fixture](../scripts/setup/credential-regression.py) | Optional Linux diagnostic for a separately authorized credential-boundary investigation. Routine unit tests exercise the fixture code with a mocked process boundary. |

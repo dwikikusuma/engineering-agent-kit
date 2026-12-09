@@ -36,11 +36,10 @@ permission.
 
 ## Task lifecycle
 
-The Lead maintains the task record and records every transition with its
-actor, timestamp, revision or artifact reference, and rationale. The
-specialist reports progress, evidence, or blockers. Independent reviewers
-record findings and scoped verdicts. The authorized human makes decisions
-reserved to the human. The Lead records those decisions with their source.
+Use the task record to track status, ownership, decisions, results and
+blockers. Independent reviewers record findings and scoped verdicts.
+Record the source of human approvals and the revision or artifact for
+decisions that depend on it.
 
 | State | Entry conditions and evidence | Valid exits and authority |
 | --- | --- | --- |
@@ -52,7 +51,7 @@ reserved to the human. The Lead records those decisions with their source.
 | `IN_REVIEW` | Lead submits the task's identifiable output and validation evidence to its reviewer or decision owner for acceptance. | Lead records `CHANGES_REQUESTED` if that output needs correction, `BLOCKED` if required input or decision cannot be obtained, `APPROVED` when the contract's required decisions are recorded, or `CANCELLED`. |
 | `CHANGES_REQUESTED` | Lead records findings, revision, corrective owner, and required rechecks. For a rejected candidate, record this disposition on its review cycle and block its release gate. | Lead creates a linked remediation task with its own prerequisites and retains the rejected cycle. For other task outputs, Lead may return to `READY` with a scoped revision and refreshed prerequisites, move to `BLOCKED` if corrections lack prerequisites, or to `CANCELLED`. |
 | `APPROVED` | Lead records the acceptance criteria and applicable decisions for this task's own output. For a review task, an accepted verdict record may contain `CHANGES_REQUESTED`. For a release gate, record the matching affirmative verdicts and explicit human authorization. | Lead moves to `DONE` after closure checks, back to `IN_REVIEW` if relevant evidence or approval is invalidated before closure, or to `CANCELLED` if withdrawn. |
-| `DONE` | Lead verifies the accepted artifact or decision, hands off outputs, records receipt where needed, reconciles side effects, and closes the execution record. | Terminal. Create a linked follow-up if needed. |
+| `DONE` | Lead verifies the accepted artifact or decision, hands off outputs, reconciles side effects, and closes the task. | Terminal. Create a linked follow-up if needed. |
 | `CANCELLED` | Lead records who requested cancellation, why, the settled runtime state if started, retained outputs, and cleanup or recovery evidence. | Terminal. Create a linked task for authorized replacement work. |
 
 All transitions outside the table are invalid. A decision-only gate uses
@@ -65,22 +64,20 @@ handoff. Independent verdicts and human authorization govern release.
 
 ### Candidate and review cycle
 
-1. Publish a candidate record with a unique ID, producer task and authors,
-   scope, source baseline, immutable revision, artifact location, and
-   implementation validation references. Use a commit SHA for a committed
-   candidate or the baseline and digest of a retained complete snapshot
-   for an uncommitted candidate. Include added files in the snapshot. Verify
-   provenance and completeness before accepting the handoff. A mutable
-   branch or workspace path alone is insufficient.
+1. Identify the candidate, producer, scope, files and implementation
+   checks in the task output. Use a Git commit, tree or base revision with
+   a complete diff that includes added files for uncommitted work. Identify
+   the exact version used by review and tests and verify it at handoff.
+   Keep the candidate stable while it is reviewed or tested.
 2. Assign each required independent review or validation as a separate task
    that consumes the pinned candidate and its required evidence. Record the
    candidate ID and revision, scope, evidence references, reviewer identity
    and independence, and verdict. Review completion means that the verdict
    was delivered and verified. A negative verdict still completes that
    review task.
-3. Create a separate release gate with blocking dependencies on the
-   candidate and all applicable affirmative independent verdicts and
-   validation evidence. Record explicit human approval for that candidate,
+3. Keep release separate from local candidate acceptance. Require all
+   applicable affirmative independent verdicts and validation on the
+   candidate. Record explicit human approval for that candidate,
    revision, action, and destination or environment. At decision time and
    immediately before the authorized action, verify that the candidate is
    current, the reviewed and approved identity and revision match the
@@ -145,47 +142,26 @@ approval. See the [migration sequence](database-migrations.md).
 
 ## Effective runtime permission preflight
 
-Before dispatch, record the runtime and installed version, evidence source
-and time, and the four layers below. Use active session or executor metadata
-and authorized, non-destructive checks on approved paths or synthetic
-fixtures. Compare effective settings with the task's needs and recheck
-when the route, session permissions, tools, identity, or workspace changes.
-If observing a child requires a dispatch, use a separately scoped, benign
-metadata check with trusted inputs. Verify any required child boundary
-before dispatching the affected workload.
+Use the approved workspace and registered route with their existing sandbox
+and approval controls in effect. Confirm the workspace, role selection and
+applicable permission inheritance from the active session and reliable
+existing evidence. Recheck the controls the task relies on when the workspace,
+route or permissions change. Repository instructions and task scope govern
+conduct. The OS and runtime enforce access. Check connector and other tool
+grants separately from shell permissions when they affect the work.
 
-| Layer | Evidence to inspect and record where exposed |
-| --- | --- |
-| A. Host OS | Effective Linux UID, GID and supplementary groups (for example, `id`), workspace ownership and mode, and effective access for relevant resolved paths. Record any known host or container isolation and egress restrictions. |
-| B. Parent runtime | Active sandbox or permission profile, approval policy and applicable tool-specific gates, readable/writable roots and denials, network access and egress restrictions, enabled tools and MCP connections with relevant grants, and shell environment inheritance or filtering. Configuration files show declared settings. Verify the effective layer in the active session. |
-| C. Child runtime | Expected and observed inheritance of identity, filesystem, approvals, network, tools/MCP and environment for the chosen route. Record the child's effective workspace, checkout/revision, shared or isolated resources and verification evidence. Compare child evidence with the parent policy before allowing work that relies on those boundaries. |
-| D. Task scope | Authorized read/write paths, checkout, environments, tools, network destinations, actions and side effects. Record ownership and any required entry approvals. A read-only assignment restricts conduct. Verify runtime enforcement separately when the task requires containment. |
+Keep the VPS account non-root and preserve account isolation, resource limits,
+credential protection and restrictions on unrelated projects, host resources
+and production access. Keep credentials out of inspection and evidence. Use
+redacted metadata when checking a credential boundary.
 
-Review credential exposure through redacted policy and metadata, including
-environment-variable presence or inheritance, mounted credentials or agent
-sockets, and connector grants where exposed. Keep variable values,
-credential stores, token-bearing endpoints, and secrets out of inspection
-and the record. A shell sandbox controls shell operations. Inspect MCP
-and other tool boundaries independently.
-
-Codex documents native subagent inheritance of parent sandbox and approval
-settings. Custom agent TOML selects role instructions and supported
-settings without a separate permission sandbox. Check checkout visibility
-and writer isolation separately from filesystem and credential containment.
-Repository instructions and task scopes govern conduct. OS and runtime
-controls enforce access. Check the installed CLI version and supported
-options against the official documentation before proposing any runtime
-configuration change. See [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents),
-[permissions](https://learn.chatgpt.com/docs/permissions), and the
-[configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
-
-Mark each missing effective boundary `UNVERIFIED` and record the blocked
-scope, responsible owner, and evidence required to resume. Block affected
-sensitive, untrusted, or privileged work when a required boundary is
-unverified or insufficient. Configuration inspection and role metadata
-alone leave actual child execution and effective boundary checks
-`UNVERIFIED`. Continue only independent work whose safety does not rely on
-the missing boundary.
+Record a missing relevant control as `UNVERIFIED`. Hold the specific action
+when a concrete unresolved security risk or a missing or insufficient
+required control affects it. Record the risk, affected action, owner and
+condition to resume. Continue independent work whose safety does not rely
+on that boundary. Use scoped hardening or verification when a workload or
+deployment risk calls for it. Routine trusted work can use existing evidence
+and active settings without a separate runtime admission review.
 
 ## Runtime and concurrency
 
@@ -245,10 +221,11 @@ executed model, reasoning, and speed when the runtime exposes them. Profile
 defaults, catalog availability, and agent self-reports are insufficient
 evidence of the executed settings. Label absent telemetry as unverified.
 Investigate observed mismatches before accepting affected results.
-Missing executed telemetry holds acceptance criteria that require it.
-Ordinary synthetic development may proceed with independently verified
-registered profile selection, supported settings and effective controls.
-ORCH-07 retains its executed telemetry criterion and existing disposition.
+Missing executed telemetry is an observability limitation. Ordinary
+engineering and capstone work can proceed with the required registered
+profile, supported settings and effective controls. An evaluation explicitly
+measuring routing still records missing telemetry as unverified for that
+measurement.
 
 ## Failure and retries
 
@@ -258,118 +235,52 @@ ORCH-07 retains its executed telemetry criterion and existing disposition.
 | Deterministic failure or missing input | Block the affected task with the evidence, owner, and resume condition. Retry only after a verified input, configuration, or other material change addresses the cause. |
 | Specialist unavailable | Record the missing capability or availability evidence. Escalate without silently changing specialist, provider, or model. |
 | Invalid handoff | Reject it with specific gaps. If review is possible, request changes. If a required input is inaccessible or absent, block the affected task. Keep downstream work gated. |
-| Conflicting changes | Stop admission. If already running, stop affected writes and preserve both outputs. Inspect the base, changes, and ownership, then reconcile before redispatch. Escalate conflicts in scope or contracts to their decision owner. |
+| Conflicting changes | Pause affected scheduling. If already running, stop affected writes and preserve both outputs. Inspect the base, changes, and ownership, then reconcile before redispatch. Escalate conflicts in scope or contracts to their decision owner. |
 | Validation failure | Preserve the failed command, outcome, and revision. Route an actionable defect for changes or block if validation cannot proceed. Recheck the affected scope on a corrected revision. |
 | Repeated failure or unresolved uncertainty | Stop automatic attempts and escalate with attempted actions, partial effects, remaining risks, and the decision needed to resume. |
 
-Record attempt IDs, timestamps, outcomes, and any cleanup. Keep a failed
-branch from fan-in and release until its required evidence is accepted.
+Record outcomes and any cleanup with the attempt reference where available.
+Keep a failed branch from fan-in and release until its required evidence is accepted.
 Operational or side-effecting work follows its own approval, recovery, and
 retry constraints.
 
-## Human approval gates
+## Project approval
 
-Record the authorized human, decision, date, scope, applicable revision and
-environment, and source reference. Missing or stale approval blocks the
-action that needs it. A reviewer verdict, the ability to run a tool, and a
-runtime permission prompt do not confer business or release authorization.
+Record one human project decision with its source, agreed requirements,
+development workspace and scope, authorized tools and actions, and any
+delegated design decisions. The Lead uses it to decompose and schedule
+tasks, dispatch registered specialists, and coordinate in-scope design,
+implementation, independent review, applicable application security review,
+QA, tests, bounded remediation, retesting, documentation and local handoff.
+Reference the same approval when the revision or task changes within scope.
 
-The human may make the decisions for ordinary synthetic development
-together through the scope below. The following gates apply directly
-where that approval does not cover the decision.
+The human can delegate bounded architecture, UX and physical schema choices
+that preserve agreed requirements, trust boundaries and authorized access.
+The project approval satisfies the human design approval referenced in
+profiles, skills, templates and examples for those choices. Record each
+decision and its owner. Complete the relevant designs and contracts before
+implementing against them. Specialist ownership, applicable engineering and
+design standards and UI/UX Designer sign-off still apply.
 
-| Gate | When required |
-| --- | --- |
-| Business requirements | Before the affected design or implementation relies on the requirements. |
-| Material architecture | Before implementation of affected boundaries or contracts. |
-| UX and design | Before implementation of affected UX or design, with the UI/UX Designer's sign-off where applicable. |
-| Material schema and migrations | Approve material schema decisions before implementation. Authorize non-production migration tests explicitly before DevOps runs them. Separately authorize target execution after reviewing the same-candidate evidence, independent verdicts, and recovery plan. Follow the [migration standard](database-migrations.md). |
-| Security exceptions | Before relying on an exception, with scope and residual risk recorded. Preserve required independent security review. |
-| Production data changes | Before any affected production data action. |
-| Commits, pushes, merges, deployment and release | Apply the [global commit and release policy](../AGENTS.md#commit-and-release-authority). The release gate waits for all mandatory evidence for the candidate revision. |
+Acceptance of the final implementation requires independent Code Review,
+applicable QA and other required reviews and validation against the same
+candidate. Check the reviewed and tested revision again when accepting the
+handoff. Rerun affected checks and obtain fresh required verdicts for a
+superseding candidate using the same project approval. Keep failed results
+with their original revisions. Use representative synthetic fixtures for
+regressions, including stale or mismatched approvals.
 
-### Approved synthetic development scope
+Hold work outside the approved scope. Obtain separate explicit human
+authorization for material scope changes, privileged, destructive, sensitive,
+external and production actions, and security exceptions. Preserve independent
+application security review where applicable. Migration execution, including
+validation runs that apply, reverse or backfill a migration, follows the
+[migration standard](database-migrations.md). Commits, pushes, merges,
+deployments and release follow [commit and release authority](../AGENTS.md#commit-and-release-authority)
+and the [candidate and review cycle](#candidate-and-review-cycle). Tool access
+and runtime prompts do not confer business or release authorization.
 
-Before dispatching engineering work under this scope, pin one project
-decision record with the requirements and input revisions, named
-disposable checkout and executor, parent and registered child routes,
-allowed tools and actions, owned paths, synthetic data and state,
-delegated design decisions, and completion and cleanup conditions. Use
-the existing task record. An independent Security Reviewer verifies the
-actual environment and effective controls for the allowed routes. An
-independent Code Reviewer verifies scope, dependency decisions and
-engineering gates. They can assess trusted evidence under existing
-read-only review authority. Use a separately authorized benign preflight
-if new observations are required. The human approves the reviewed record
-and requirements together. Record the approval source, actor, date and
-scope revision. Review and approval may cover multiple named routes and
-tasks.
-
-Use the [runtime preflight](#effective-runtime-permission-preflight). Verify
-the required workspace sandbox and the effective parent and child controls
-for the approved routes. Apply the [conditional prerequisite rules](#dependencies-and-scheduling)
-to filesystem and write ownership, subprocess and environment inheritance,
-network, approval and tool authority. Assess reachable authority, including
-unused routes, wherever it can affect the approved work, expose credentials,
-or cause effects outside the approved scope.
-Use supported evidence of absence or effective isolation for excluded
-authority, including route-correlated server-side non-dispatch or effective
-isolation where transport denial is required. Reuse evidence that still
-matches the actual boundary. Mark gaps `UNVERIFIED` and hold work that
-depends on them. A task instruction, tool inventory or Git worktree alone
-cannot establish enforcement. Serialize writers when separate writable
-roots are unavailable. Full runtime security acceptance is a separate
-decision.
-
-The Lead references the scope approval in each task contract. Named
-specialists may design, implement, test, independently review, remediate,
-document and hand off within it. A human may explicitly delegate bounded,
-reversible architecture, UX and physical-schema choices that leave
-business requirements, trust boundaries and approved authority intact.
-For those choices this record satisfies the kit's human design approval
-requirements, including those referenced by profiles, skills, templates
-and examples. Record the responsible specialist, decision and evidence.
-Specialist ownership, applicable design and anti-slop standards and
-UI/UX Designer sign-off still apply.
-
-Before dispatch or execution, the Lead verifies the pinned inputs or
-candidate, scope, route and effective controls. Before executing a
-candidate or its tests, confirm that they resolve to the verified
-snapshot and prevent concurrent mutation through execution. Continued
-project approval covers routine work on a superseding revision within
-the same scope. Pin each candidate. Acceptance requires independent
-Code Review and QA on the same candidate, including fresh verdicts and
-results for a superseding revision, with any other applicable
-independent reviews.
-Keep rejected evidence and use the existing retry and remediation limits.
-Handoff of a validated local artifact may close the engineering task.
-Commit and release gates require separate revision-specific authority.
-
-Stop the affected task when a required control cannot be verified or
-when requirements, authority, actions or boundaries exceed the approved
-scope. Recheck any changed inputs, routes, grants or environment and
-require renewed review and human authorization for an expanded or
-invalidated scope. Use existing separate human gates for protected
-governance writes, privileged, sensitive, destructive or external actions,
-migration execution including tests, commit, push, merge, deployment and
-release. Existing prohibitions and refusals remain in force. The project
-scope permits trusted synthetic inputs and local engineering artifacts.
-
-For PE-308C.4 and the serial writer exercise in PE-308C.5, the Lead may
-enroll ordinary tasks under this section after human approval of the actual
-project scope under Practical Workflow Simplification R2, approved in
-`a6b2e3bb916046f14e44b2c900697b2badc94817`. For enrolled tasks this replaces
-GOV-R2's per-stage and per-candidate human admission and repeat environment
-review when the current approved scope and evidence still apply. The
-project record also satisfies the checkout brief and addendum's ordinary
-design and authoring approval requirements when explicitly covered.
-Retain the pinned checkout requirements, applicable candidate-specific
-Compose and migration authorization, D01 gates, parallel writer and retry
-criteria, historical security and telemetry evidence, and separate
-capstone decision.
-[Current evaluation status](../docs/pe-308c-readiness.md#current-readiness) · [Historical GOV-R2](../docs/pe-308c-governance-proposal.md)
-
-## Handoffs and audit record
+## Handoffs and task record
 
 Use the [handoff skill](../.agents/skills/agent-handoff/SKILL.md). Preserve
 the task and parent IDs where exposed, assigned specialist and actual agent

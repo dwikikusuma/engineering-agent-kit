@@ -83,6 +83,17 @@ class WorkflowExamplesTests(unittest.TestCase):
                 "qa": {"candidate", "review"},
                 "release": {"candidate", "review", "qa"},
             },
+            {
+                "approval": set(),
+                "first": {"approval"},
+                "initial_review": {"first"},
+                "initial_qa": {"first"},
+                "correction": {"initial_review", "initial_qa"},
+                "docs": {"correction"},
+                "final_review": {"docs"},
+                "final_qa": {"docs"},
+                "handoff": {"docs", "final_review", "final_qa"},
+            },
         ]
         conditional_edges = [
             {
@@ -102,6 +113,7 @@ class WorkflowExamplesTests(unittest.TestCase):
                 ("test_evidence", "security", "independent Security required"),
                 ("security", "db_review", "independent Security required"),
             },
+            set(),
             set(),
         ]
         self.assertEqual(len(self.graphs), len(expected))
@@ -230,6 +242,19 @@ class WorkflowExamplesTests(unittest.TestCase):
                     and decision == "authorized"
                 )
                 self.assertEqual(eligible, result == "Eligible")
+
+    def test_pilot_handoff_requires_review_and_qa_on_the_final_revision(self):
+        graph = self.graphs[4]
+        first_revision = "a" * 40
+        final_revision = "b" * 40
+        evidence = {"docs": final_revision, "final_review": first_revision}
+        self.assertEqual(pending_inputs(graph, "handoff", final_revision, {}, evidence),
+                         {"final_review", "final_qa"})
+        evidence.update(final_review=final_revision, final_qa=first_revision)
+        self.assertEqual(pending_inputs(graph, "handoff", final_revision, {}, evidence),
+                         {"final_qa"})
+        evidence["final_qa"] = final_revision
+        self.assertEqual(pending_inputs(graph, "handoff", final_revision, {}, evidence), set())
 
     def test_lifecycle_supports_human_only_gates_and_candidate_withdrawal(self):
         rows = re.findall(r"^\| `([A-Z_]+)` \| [^|]+ \| ([^|]+) \|$", STANDARD.read_text(), re.M)

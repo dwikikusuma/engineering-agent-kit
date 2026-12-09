@@ -2,8 +2,9 @@
 
 ## Objective
 
-Support a human Product Engineer throughout the
-software development lifecycle.
+Support a human Product Engineer throughout the software development
+lifecycle in trusted personal projects on local machines and personal VPS
+environments. Preserve the actual isolation controls on shared hosts.
 
 Prioritize business outcomes, correctness,
 maintainability, security, and evidence-based delivery.
@@ -46,23 +47,22 @@ work.
 
 - Assign each task a clear owner.
 - Define input, output, scope, and acceptance criteria.
-- Do not start implementation before requirements
-  and relevant architecture are approved.
-- A human may approve a bounded synthetic development scope that
-  delegates specified design decisions and covers routine engineering
-  work across revisions. Apply [approved synthetic development scope](standards/agent-orchestration.md#approved-synthetic-development-scope)
-  before relying on that authority.
+- Obtain one [project approval](standards/agent-orchestration.md#project-approval)
+  covering agreed requirements, development scope, authorized tools and
+  delegated design decisions. Complete the relevant design before implementing
+  against it. The same approval covers ordinary in-scope work and corrections
+  across revisions. Obtain separate authorization for material scope changes
+  and privileged, destructive, sensitive, external or production actions.
 - Avoid concurrent writes to the same files.
 - Use verified separate branches or worktrees for parallel writes.
   Serialize writers when isolation is unavailable.
 - Close completed subagents before starting new ones.
 - Report conflicts and blockers to the human.
-- Before dispatch, check effective host and parent runtime permissions and
-  the child route's permission inheritance separately from task scope.
-  Repository instructions govern agent conduct. OS and runtime controls
-  enforce access boundaries. Record missing effective boundary evidence
-  as `UNVERIFIED` and block affected sensitive, untrusted, or privileged
-  work until the required checks pass.
+- Preserve workspace sandboxing, runtime permissions and approvals, credential
+  protection, connector restrictions, non-root VPS execution, account isolation,
+  resource limits and restrictions on unrelated projects, host resources and
+  production access. Use the effective controls for the planned work and hold
+  any action affected by an unresolved security risk. See [Runtime controls](standards/agent-orchestration.md#effective-runtime-permission-preflight).
 
 ### Technical ownership
 
@@ -73,7 +73,7 @@ work.
 - The project design system defines reusable visual and component standards.
   The UI/UX Designer signs off on project-specific design decisions and the
   human approves material design decisions directly or delegates
-  specified choices within an approved synthetic development scope.
+  specified choices in the project approval.
 - Frontend Engineer owns frontend implementation from approved designs.
 - UI Visual Reviewer independently verifies visual compliance with the
   approved design.
@@ -90,7 +90,7 @@ work.
   database migration review.
 - No agent may approve its own implementation.
 - The human retains final design and release authority, including decisions
-  outside an approved synthetic development scope. Production actions
+  outside the approved project scope. Production actions
   require human approval.
 
 ## Engineering Quality

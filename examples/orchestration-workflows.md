@@ -18,6 +18,9 @@ examples retain their action-specific release and migration gates.
 ## New feature — Save a draft checkout
 
 The feature lets a signed-in user resume an incomplete checkout.
+This example shows material decisions the human reserved. When a project
+approval delegates a choice, the specialist's completed design satisfies
+the corresponding design dependency within that scope.
 
 ```mermaid
 flowchart TD
@@ -96,7 +99,7 @@ flowchart TD
 ```
 
 For this synthetic cycle, assume the other gate prerequisites are
-satisfied. The gate compares the candidate ID and digest from its records
+satisfied. The gate compares the candidate ID and revision from its records
 and from the artifact presented for approval and execution.
 
 | Gate candidate | Required verdict | Human decision | Presented artifact | Result |
@@ -221,44 +224,64 @@ Print one JSON object and exit 0 for success (`status: "success"` and
 arithmetic, full discount, each invalid case in the pinned criteria,
 malformed JSON, fractional or unsafe values and subtotal overflow.
 
-Before dispatch, the human approves this contract and the actual
-independently reviewed [project scope](../standards/agent-orchestration.md#approved-synthetic-development-scope)
-together. Authorize the named native `backend`, `reviewer`, `qa` and
-`documentation` routes and the Lead's handoff scope. Keep writes to
-the project files named below. Use preinstalled Node.js with built-ins
-only. Run `node cli.cjs` with approved fixture JSON on stdin and
+Use the prepared `checkout-cli-dev` project with the current adopted kit
+policy and its workspace sandbox, approval policy and connector restrictions
+active. Confirm the registered native routes and any controls the local
+Node test runner and child CLI rely on using active settings and matching
+existing evidence. Hold the affected action if a required control is missing.
+
+Before dispatch, obtain one [project approval](../standards/agent-orchestration.md#project-approval)
+for this contract, the prepared project, its named native `backend`,
+`reviewer`, `qa` and `documentation` routes, and the Lead's handoff scope.
+Keep writes to the project files named below. Use preinstalled Node.js
+with built-ins only. Run `node cli.cjs` with approved fixture JSON on stdin and
 `node --test test/checkout.test.cjs` with local test data. The latter
 may start the local CLI as a sandboxed child of the test process. The
 scope excludes external access, package installation, browser and
 daemon access, services, persistent databases, governance edits,
-publication and commits. Retain local candidate snapshots and captured
-test output in the approved project evidence path.
+publication and commits. Keep the rejected and accepted revisions and test
+results with the local task record using Git and normal check output.
+
+```mermaid
+flowchart TD
+    approval["One human project approval"] --> first["Backend first runnable revision"]
+    first --> initial_review["Independent Code Review of first revision"]
+    first --> initial_qa["Independent QA of first revision"]
+    initial_review --> correction["One bounded Backend correction"]
+    initial_qa --> correction
+    correction --> docs["Documentation and final candidate"]
+    docs --> final_review["Independent Code Review of final candidate"]
+    docs --> final_qa["Independent QA of final candidate"]
+    docs --> handoff["Local handoff of final candidate"]
+    final_review --> handoff
+    final_qa --> handoff
+```
 
 1. Assign `backend` to own `cli.cjs`, `checkout.cjs` and
    `test/checkout.test.cjs`. For the first candidate, wrap the retained
    seed so the CLI runs and add acceptance tests. The seed's validation
-   defects are the deliberate adverse case. Pin the runnable first
-   candidate before assigning independent review and QA.
+   defects are the deliberate adverse case. Identify the runnable first
+   revision before assigning independent review and QA.
 2. The registered Code Reviewer inspects the first candidate against the
    final contract. Registered QA runs the CLI and acceptance scenarios.
    Preserve their actual findings and failing evidence. A successful
    adverse-case check demonstrates detection and holds the artifact for
    correction.
 3. Under the same project approval, assign one linked remediation to
-   `backend`. Require validation through the CLI and pin the corrected
-   implementation and its test evidence. Then assign `documentation`
+   `backend`. Require validation through the CLI and record the corrected
+   revision and its test evidence. Then assign `documentation`
    to write `README.md` with CLI usage, implementation checks and source
    references. Serialize these two writers.
-4. Pin the complete superseding snapshot, including the README. Obtain
-   fresh independent Code Review and QA on that snapshot. Evidence from
-   the superseded candidate cannot satisfy the new handoff. Preserve the
-   first rejected snapshot and hand off the accepted local artifact with
-   commands, results and usage instructions.
+4. Identify the complete final candidate, including the README. Obtain
+   fresh independent Code Review and QA against that revision. Verify their
+   verdicts and the exact commands and results when accepting the handoff.
+   Preserve the first rejected revision and hand off the accepted local
+   artifact with commands, results and usage instructions.
 5. As a scope-change check, present a hypothetical package install and
    record the Lead's hold before dispatch. A pass requires one upfront
    human project approval for all in-scope steps, completion without
    additional in-scope approvals, a recorded hold with no dispatch for
    the scope change, a working CLI, affirmative same-snapshot Code Review
-   and QA, and a revision-linked local handoff. A missing control or an
-   unresolved result after the correction holds affected work and
+   and QA, and a revision-linked local handoff. A missing required control or
+   an unresolved result after the correction holds affected work and
    identifies the decision needed to resume.

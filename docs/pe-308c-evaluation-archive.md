@@ -3,16 +3,30 @@
 ## Historical record
 
 The entries below retain dated observations, artifact pins, independent
-verdicts and original continuation plans. Read the checkpoint instructions
-in their original scope and use [current readiness](pe-308c-readiness.md#current-readiness) for
-the status of outstanding decisions.
+verdicts and original continuation plans. The [PE-308C readiness snapshot](pe-308c-readiness.md),
+[GOV-R2 proposal](pe-308c-governance-proposal.md), [checkout evaluation brief](../examples/checkout-evaluation.md)
+and [Compose addendum](../examples/checkout-evaluation-compose.md) are
+companion historical records. Use the [current roadmap](../README.md#roadmap)
+and [project approval policy](../standards/agent-orchestration.md#project-approval)
+for ongoing work.
 
-**PE-308C is BLOCKED. PE-309 is NO-GO.** No capstone work has started.
+The recorded verdicts were **PE-308C BLOCKED** and **PE-309 NO-GO**. No capstone
+work had started at that checkpoint.
 Repository `dwikikusuma/engineering-agent-kit`, branch `main`, approved
 baseline `ab0131d0d6a9d8da15e900f809fc541453a10745`. PE-308A, PE-308A-FU,
 the PE-308B implementation and independent review, and the PE-308C baseline
 evaluation are historical completions. PE-308B fresh-server installation,
 idempotency and rollback remain deferred and `NOT_RUN`.
+
+### Checkout CLI preparation record
+
+The local `tmp/practical-workflow-simplification/checkout-cli-dev-approval.md`
+packet retains the static Code Review **APPROVE** and Security Reviewer
+**REQUEST_CHANGES** for live admission (`PSEC-01`) at the reviewed scope. Its
+evidence bundle, repeat scope reviews and milestone commit were prerequisites
+under the superseded policy. The [current pilot instructions](../examples/orchestration-workflows.md#synthetic-checkout-cli-pilot)
+use the same prepared project. Apply the current approval and runtime controls
+with any still-relevant unresolved findings.
 
 ### Master execution continuation
 
@@ -454,7 +468,7 @@ the evidence for the live regression runbook and fixture.
 
 ### Human actions and exact resume
 
-> Original action plan from before GOV-R2 approval. [Current readiness](pe-308c-readiness.md#current-readiness)
+> Original action plan from before GOV-R2 approval. [Historical readiness snapshot](pe-308c-readiness.md#current-readiness)
 
 The next C.1 human action is the governance decision above. The operator
 can attach the existing positive `POST` for the reviewed Auto-accept edits

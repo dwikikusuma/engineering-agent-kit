@@ -457,7 +457,7 @@ class ApplicationAdoptionTests(unittest.TestCase):
              "--application-root", str(self.root)], cwd=self.root, text=True,
             env={"PATH": ""}, capture_output=True, check=False)
 
-    def test_make_accepts_project_without_git_readme_or_bootstrap(self):
+    def test_make_accepts_project_without_git_kit_docs_or_bootstrap(self):
         result = subprocess.run(["make", "validate-adoption", f"APPLICATION_ROOT={self.root}"],
                                 cwd=ROOT, text=True, capture_output=True, check=False)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

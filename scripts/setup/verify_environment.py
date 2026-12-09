@@ -1,4 +1,4 @@
-"""Read-only host and shell checks. Effective agent runtime requires separate evidence."""
+"""Read-only checks of the local host and shell setup."""
 
 import argparse
 import grp
@@ -258,7 +258,7 @@ def main():
     report.on("UNVERIFIED", "Codex authentication", message)
     report.on("UNVERIFIED", "GitHub SSH authentication", "manual network check only")
     report.on("UNVERIFIED", "Parent Codex or T3 enforcement", "inspect active runtime policy and tool grants in the running session")
-    report.on("UNVERIFIED", "Child execution and enforcement", "ORCH-07 BLOCKED pending actual child execution telemetry")
+    report.on("UNVERIFIED", "Registered child permissions", "check applicable controls in the active session")
     return int(report.failed)
 
 

@@ -23,24 +23,22 @@
 - Task action scope — <allowed tools, environments, egress, and side effects>
 - Required skills and standards — <paths and applicable sections>
 - Validation requirements — <criteria, commands or method, environment, and evidence>
-- Approval requirements — <gate, decision owner, scope/revision, needed before, and status>
+- Project approval — <reference and any delegated decisions used>
+- Separate authorization — <action outside ordinary scope, decision and scope, or none>
 - Commit and release authority — <explicit human authorization for a local commit, push, merge, or deployment, with action, scope and evidence, or none>
 - Execution budget — <deadline or time budget, safe retry and cleanup conditions>
 
-## Effective runtime permission preflight
+## Runtime and workspace
 
-Record each layer against the [orchestration standard](../standards/agent-orchestration.md#effective-runtime-permission-preflight).
+Use the [orchestration standard](../standards/agent-orchestration.md#effective-runtime-permission-preflight)
+for the controls this task relies on.
 
-- Runtime, route, and installed version — <session or executor evidence and time>
-- A. Host OS — <effective UID/GID/groups, workspace owner/mode, resolved permitted paths and known host isolation or egress controls>
-- B. Parent runtime — <active sandbox/profile, approval policy, read/write roots and denials, network/egress, tools and MCP grants, redacted environment and credential exposure>
-- C. Child runtime — <expected and observed inheritance, effective identity, filesystem, approval, network, tools/MCP, environment, checkout and workspace isolation, and evidence>
-- D. Task scope — <authorized read/write/action scope above and any limits the task needs runtime controls to enforce>
-- Boundary gaps — <UNVERIFIED or insufficient control, affected blocked scope, owner, required evidence and recheck trigger>
+- Workspace and registered route — <runtime or existing evidence, sandbox and approval controls, applicable inheritance and writer isolation>
+- Security blocker if applicable — <risk or required control, affected action, owner and resume condition>
 
 ## Candidate, review, and release links
 
-- Candidate — <ID, commit SHA or baseline and complete retained snapshot digest, artifact location, producing task and authors, scope, validation evidence>
+- Candidate — <ID, Git commit, tree or baseline and complete diff, files, producer, scope and checks>
 - Required independent review and validation tasks — <task IDs, candidate ID and revision, scope, evidence and acceptance conditions, or applicable exclusions>
 - Verdict record — <candidate ID and revision, reviewer identity and independence, scope, verdict and evidence>
 - Release gate — <separate gate ID, candidate and required verdicts/evidence, human decision with action and destination or environment, exact identity recheck at decision and execution>
@@ -63,7 +61,7 @@ Current state — <one state from the table>
 | `DONE` | Completed. Accepted output, handoff and closure checks are recorded. |
 | `CANCELLED` | Closed with cancellation and cleanup evidence. |
 
-History — <time, prior state, new state, actor, reason, evidence>
+Decisions and outcomes — <actor, result and supporting revision or evidence>
 Blocker or review findings — <condition, owner, and resume/recheck evidence>
 
 ## Execution and handoff record
@@ -76,6 +74,6 @@ Blocker or review findings — <condition, owner, and resume/recheck evidence>
 - Decisions — <rationale, trade-offs, owner, and source>
 - Validation — <commands, exit codes and outcomes, evidence references and gaps>
 - Review and approval status — <verdicts, human decisions, scope and evidence>
-- Handoff receipt — <recipient, accepted or rejected, checks and follow-up>
+- Handoff — <recipient, verification result and follow-up>
 - Open risks and blockers — <impact, owner, and remaining evidence>
 - Next action and closure — <action, owner, and cleanup or handoff evidence>

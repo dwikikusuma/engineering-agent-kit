@@ -3,9 +3,9 @@
 The supported host is Ubuntu 24.04 LTS on x86-64 or ARM64 with a local Bash
 account. Systemd resource controls require a running system manager and cgroup v2.
 The kit separates administrator provisioning, per-user runtime setup, manual
-sign-in, static validation, and runtime checks. A complete installation on a
-disposable fresh server is **NOT_RUN**. Treat installation and rollback as
-unverified until that run succeeds.
+sign-in, static validation, and runtime checks. Historical fresh-server
+installation, idempotency and rollback validation is **NOT_RUN**. Use this
+procedure when provisioning a host.
 
 ## Fresh server
 
@@ -131,8 +131,7 @@ codex --sandbox workspace-write --ask-for-approval on-request
 ```
 
 Follow the [engineering runtime guide](runtime-security.md) for connector-free
-configuration, effective permissions, and the distinction between project
-validation and runtime security acceptance. T3 Code may apply a different
+configuration and effective permissions. T3 Code may apply a different
 effective session policy from the CLI smoke test.
 
 For desktop-managed SSH, go to **Settings → Environments → Add environment → SSH**
@@ -161,16 +160,13 @@ the generated PATH block without sourcing the rest of the user's startup
 files. Actual SSH connections, authentication, and Codex/T3 permissions
 require their own evidence.
 
-In a trusted Codex or T3 session, ask the Lead to dispatch the registered
-`explorer` for a read-only summary of the kit README, then wait for the
-child to return. Use only the reviewed kit for the smoke test. Capture the
-ability to select the named profile, the child ID, actual execution and
-model telemetry when exposed, and effective child identity, workspace,
-permissions, approval policy, network and tool grants. Compare these to
-the [orchestration standard](../standards/agent-orchestration.md#effective-runtime-permission-preflight).
-Keep ORCH-07 **BLOCKED** until actual child execution telemetry is available.
-Local configuration, a child's prose, and version output by themselves leave
-the effective runtime checks unverified.
+For a new installation, an optional smoke test is to dispatch the registered
+`explorer` in a trusted session for a read-only summary of the reviewed kit
+README and wait for the result. Capture the
+selected profile, workspace and observed result. Reuse applicable evidence
+when working in an existing environment. Report unavailable executed model,
+reasoning or speed telemetry as an observability limitation. Check the active
+session controls that the work relies on. [Runtime controls](../standards/agent-orchestration.md#effective-runtime-permission-preflight)
 
 ## Shared and dedicated VPS
 
