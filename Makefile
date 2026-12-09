@@ -2,12 +2,16 @@
 PROFILE ?= default
 export PROFILE
 
-.PHONY: help setup antislop-install antislop-status antislop-update antislop-remove check-python
+.PHONY: help setup validate test verify bootstrap-user antislop-install antislop-status antislop-update antislop-remove check-python
 
 help:
 	@printf '%s\n' \
 		'make help                              Show available commands' \
 		'make setup                             Check prerequisites and validate the local kit' \
+		'make validate                          Run static repository integrity checks' \
+		'make test                              Run the complete automated test suite' \
+		'make verify                            Verify the current environment read-only' \
+		'make bootstrap-user                    Prepare the non-root account and pinned runtimes' \
 		'make antislop-install                  Install the default Anti-slop profile' \
 		'make antislop-install PROFILE=extended Install the extended Anti-slop profile' \
 		'make antislop-status                   Verify the local installation offline' \
@@ -18,7 +22,20 @@ check-python:
 	@command -v python3 >/dev/null || { printf '%s\n' 'Python 3.11 or newer (python3) is required.' >&2; exit 1; }
 
 setup: check-python
-	@python3 scripts/extensions/antislop.py check
+	@command -v git >/dev/null || { printf '%s\n' 'Git is required for the repository inventory.' >&2; exit 1; }
+	@python3 -B -E -s scripts/setup/validate-kit.py
+
+validate: check-python
+	@python3 -B -E -s scripts/setup/validate-kit.py
+
+test: check-python
+	@python3 -B -E -s -m unittest discover -s tests
+
+verify:
+	@./scripts/setup/verify-environment.sh
+
+bootstrap-user:
+	@./scripts/setup/bootstrap-user.sh
 
 antislop-install: check-python
 	@python3 scripts/extensions/antislop.py install --profile "$$PROFILE"
