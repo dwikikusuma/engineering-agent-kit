@@ -347,8 +347,11 @@ class IntegrityTests(unittest.TestCase):
         cls.base = Path(cls.fixture.name)
         listing = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
         tracked = {os.fsdecode(path) for path in listing.split(b"\0") if path}
-        entries = tracked | {"docs/server-setup.md", "config/versions.env", "config/bootstrap.env.example",
-                             "tests/test_setup.py"}
+        entries = tracked | {
+            "config/bootstrap.env.example", "config/versions.env", "docs/server-setup.md",
+            "config/codex-engineering.toml.example", "config/codex-requirements.toml.example",
+            "config/codex-standalone.toml.example", "docs/runtime-security.md", "tests/test_setup.py",
+        }
         entries |= {path.relative_to(ROOT).as_posix() for path in SETUP.iterdir() if path.is_file()}
         for name in entries:
             source = ROOT / name

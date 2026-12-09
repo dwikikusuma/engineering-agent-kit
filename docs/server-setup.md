@@ -134,6 +134,8 @@ Check active permissions and writable roots in the running session. Keep
 credentials and other projects outside the agent work area. Review network
 access, approval behavior, and MCP or connector grants separately from shell
 sandbox settings. T3 Code may apply a different effective session policy.
+For the connector-free engineering baseline, effective policy checks and
+synthetic credential regression, see [Adopt the engineering runtime](runtime-security.md).
 [Codex project configuration](https://learn.chatgpt.com/docs/config-file/config-basic)
 and [permissions](https://learn.chatgpt.com/docs/permissions)
 

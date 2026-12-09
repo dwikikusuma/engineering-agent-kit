@@ -1,0 +1,15 @@
+# PE-308C.4 checkout evaluation with Docker Compose
+
+**Draft for human approval.** Approve this addendum and the [base checkout brief](checkout-evaluation.md) together. The base brief SHA-256 is `03fde5aec68a76117a24858751e63edf427aeabf5306ca375893fb8c367d3438`. The proposed disposable environment is `pe308c-checkout-dev`. The name identifies the intended project. Its runtime identity, checkout and applicable controls are pending independent review and human stage authorization.
+
+## Exercise scope
+
+Use the base brief's checkout behavior, pinned criteria and adverse seed. The adopted kit, project-specific agent instructions and application development configuration belong in the disposable repository. Design a reproducible Docker Compose workflow for building and running the application and its integration tests. Use synthetic fixtures and a project-owned development data store. A file-backed database in a project-owned volume satisfies the scope if the approved design uses it. The database engine, money rules, error contract and retrieval semantics remain material design decisions.
+
+The integrated candidate must demonstrate valid checkout and exact totals, rejection of invalid inputs without storing them, retrieval after an application restart, and migration and recovery on synthetic development data. Include the base brief's invalid, full-discount and exact-decimal cases. Capture the candidate pin, approved Compose configuration, exact test commands and results, and the scope of any exercise-owned containers, storage and outputs. Reconcile or remove that state through the approved cleanup procedure. The exercise ends with development evidence and a reviewed artifact handoff. Production systems, real payments, live credentials and target migrations are outside its scope.
+
+## Approval request
+
+Approve the base brief and this addendum as the requirements for `pe308c-checkout-dev`. To authorize A01 and U01, identify the actual project and checkout, parent route and registered Architect and UX routes, allowed paths, and evidence-backed boundaries. The design stage needs access to the pinned inputs and its own design artifact paths. It needs no application service execution. Confirm the absence or effective isolation of reachable Docker daemon or socket, host mounts, credential resources and unused tool authority for these routes.
+
+Pin later-stage implementation and validation candidates separately. Before Compose execution, record the approved runner and Docker daemon boundary, mounts and volumes, development network and exposure, image sources, data and credential scope, allowed commands, and cleanup owner. Obtain independent review and human authorization for that stage and exact candidate. Keep the existing architecture, UX, schema, independent migration review, QA, Security and visual gates. DevOps migration testing requires separate authorization for the pinned migration and development environment. [Specialist cases](checkout-evaluation.md#specialist-contracts) · [Orchestration preflight](../standards/agent-orchestration.md#effective-runtime-permission-preflight)

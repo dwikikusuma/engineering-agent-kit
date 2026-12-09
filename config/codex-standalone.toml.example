@@ -1,0 +1,32 @@
+# Optional standalone Codex defaults. Check effective settings after launch.
+default_permissions = "kit-review"
+approval_policy = "on-request"
+approvals_reviewer = "user"
+web_search = "disabled"
+
+[features]
+apps = false
+
+[shell_environment_policy]
+inherit = "core"
+include_only = ["PATH", "HOME", "LANG", "LC_*", "TERM"]
+
+[permissions.kit-review]
+extends = ":read-only"
+
+[permissions.kit-review.filesystem]
+"~/.codex" = "deny"
+"~/.ssh" = "deny"
+
+[permissions.kit-review.network]
+enabled = false
+
+[permissions.kit-writer]
+extends = ":workspace"
+
+[permissions.kit-writer.filesystem]
+"~/.codex" = "deny"
+"~/.ssh" = "deny"
+
+[permissions.kit-writer.network]
+enabled = false

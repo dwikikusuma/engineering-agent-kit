@@ -1,0 +1,7 @@
+# Merge into the reviewed project's .codex/config.toml.
+[agents]
+enabled = true
+max_threads = 2
+
+[features]
+apps = false

@@ -64,6 +64,8 @@ BASE_FILES = {
 }
 BOOTSTRAP_FILES = {
     "config/bootstrap.env.example", "config/versions.env", "docs/server-setup.md",
+    "config/codex-engineering.toml.example", "config/codex-requirements.toml.example",
+    "config/codex-standalone.toml.example", "docs/runtime-security.md",
     "scripts/setup/bootstrap-host.sh", "scripts/setup/bootstrap-user.sh",
     "scripts/setup/verify-environment.sh", "scripts/setup/validate-kit.py", "scripts/setup/common.py",
     "scripts/setup/bootstrap_host.py", "scripts/setup/bootstrap_user.py",
