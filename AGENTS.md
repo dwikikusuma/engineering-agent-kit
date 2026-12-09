@@ -48,6 +48,10 @@ work.
 - Define input, output, scope, and acceptance criteria.
 - Do not start implementation before requirements
   and relevant architecture are approved.
+- A human may approve a bounded synthetic development scope that
+  delegates specified design decisions and covers routine engineering
+  work across revisions. Apply [approved synthetic development scope](standards/agent-orchestration.md#approved-synthetic-development-scope)
+  before relying on that authority.
 - Avoid concurrent writes to the same files.
 - Use verified separate branches or worktrees for parallel writes.
   Serialize writers when isolation is unavailable.
@@ -68,7 +72,8 @@ work.
 - UI/UX Designer owns UX specifications and interaction design.
 - The project design system defines reusable visual and component standards.
   The UI/UX Designer signs off on project-specific design decisions and the
-  human approves material design decisions.
+  human approves material design decisions directly or delegates
+  specified choices within an approved synthetic development scope.
 - Frontend Engineer owns frontend implementation from approved designs.
 - UI Visual Reviewer independently verifies visual compliance with the
   approved design.
@@ -84,8 +89,9 @@ work.
 - Independent QA and security reviews do not replace required independent
   database migration review.
 - No agent may approve its own implementation.
-- The human owns final design and release approval. Human approval remains
-  required for production actions.
+- The human retains final design and release authority, including decisions
+  outside an approved synthetic development scope. Production actions
+  require human approval.
 
 ## Engineering Quality
 

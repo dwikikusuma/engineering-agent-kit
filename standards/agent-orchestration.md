@@ -245,6 +245,10 @@ executed model, reasoning, and speed when the runtime exposes them. Profile
 defaults, catalog availability, and agent self-reports are insufficient
 evidence of the executed settings. Label absent telemetry as unverified.
 Investigate observed mismatches before accepting affected results.
+Missing executed telemetry holds acceptance criteria that require it.
+Ordinary synthetic development may proceed with independently verified
+registered profile selection, supported settings and effective controls.
+ORCH-07 retains its executed telemetry criterion and existing disposition.
 
 ## Failure and retries
 
@@ -270,6 +274,10 @@ environment, and source reference. Missing or stale approval blocks the
 action that needs it. A reviewer verdict, the ability to run a tool, and a
 runtime permission prompt do not confer business or release authorization.
 
+The human may make the decisions for ordinary synthetic development
+together through the scope below. The following gates apply directly
+where that approval does not cover the decision.
+
 | Gate | When required |
 | --- | --- |
 | Business requirements | Before the affected design or implementation relies on the requirements. |
@@ -279,6 +287,86 @@ runtime permission prompt do not confer business or release authorization.
 | Security exceptions | Before relying on an exception, with scope and residual risk recorded. Preserve required independent security review. |
 | Production data changes | Before any affected production data action. |
 | Commits, pushes, merges, deployment and release | Apply the [global commit and release policy](../AGENTS.md#commit-and-release-authority). The release gate waits for all mandatory evidence for the candidate revision. |
+
+### Approved synthetic development scope
+
+Before dispatching engineering work under this scope, pin one project
+decision record with the requirements and input revisions, named
+disposable checkout and executor, parent and registered child routes,
+allowed tools and actions, owned paths, synthetic data and state,
+delegated design decisions, and completion and cleanup conditions. Use
+the existing task record. An independent Security Reviewer verifies the
+actual environment and effective controls for the allowed routes. An
+independent Code Reviewer verifies scope, dependency decisions and
+engineering gates. They can assess trusted evidence under existing
+read-only review authority. Use a separately authorized benign preflight
+if new observations are required. The human approves the reviewed record
+and requirements together. Record the approval source, actor, date and
+scope revision. Review and approval may cover multiple named routes and
+tasks.
+
+Use the [runtime preflight](#effective-runtime-permission-preflight). The
+required workspace sandbox and parent and child enforcement apply to
+ordinary work. Establish allowed filesystem access and write ownership,
+subprocess and environment inheritance, network, and approval and tool
+authority. Consider reachable authority even when unused, including
+credentials, host mounts, peer processes, daemon access, direct
+transport, apps, connectors, MCP, management and browser interfaces.
+Use supported evidence of absence or effective isolation for excluded
+authority, including route-correlated server-side non-dispatch or effective
+isolation where transport denial is required. Reuse evidence that still
+matches the actual boundary. Mark gaps `UNVERIFIED` and hold work that
+depends on them. A task instruction, tool inventory or Git worktree alone
+cannot establish enforcement. Serialize writers when separate writable
+roots are unavailable. Full runtime security acceptance is a separate
+decision.
+
+The Lead references the scope approval in each task contract. Named
+specialists may design, implement, test, independently review, remediate,
+document and hand off within it. A human may explicitly delegate bounded,
+reversible architecture, UX and physical-schema choices that leave
+business requirements, trust boundaries and approved authority intact.
+For those choices this record satisfies the kit's human design approval
+requirements, including those referenced by profiles, skills, templates
+and examples. Record the responsible specialist, decision and evidence.
+Specialist ownership, applicable design and anti-slop standards and
+UI/UX Designer sign-off still apply.
+
+Before dispatch or execution, the Lead verifies the pinned inputs or
+candidate, scope, route and effective controls. Before executing a
+candidate or its tests, confirm that they resolve to the verified
+snapshot and prevent concurrent mutation through execution. Continued
+project approval covers routine work on a superseding revision within
+the same scope. Pin each candidate. Acceptance requires independent
+Code Review and QA on the same candidate, including fresh verdicts and
+results for a superseding revision, with any other applicable
+independent reviews.
+Keep rejected evidence and use the existing retry and remediation limits.
+Handoff of a validated local artifact may close the engineering task.
+Commit and release gates require separate revision-specific authority.
+
+Stop the affected task when a required control cannot be verified or
+when requirements, authority, actions or boundaries exceed the approved
+scope. Recheck any changed inputs, routes, grants or environment and
+require renewed review and human authorization for an expanded or
+invalidated scope. Use existing separate human gates for protected
+governance writes, privileged, sensitive, destructive or external actions,
+migration execution including tests, commit, push, merge, deployment and
+release. Existing prohibitions and refusals remain in force. The project
+scope permits trusted synthetic inputs and local engineering artifacts.
+
+For PE-308C.4 and the serial writer exercise in PE-308C.5, the Lead may
+enroll ordinary tasks under this section after human approval of this
+amendment and the actual project scope. For enrolled tasks this replaces
+GOV-R2's per-stage and per-candidate human admission and repeat environment
+review when the current approved scope and evidence still apply. The
+project record also satisfies the checkout brief and addendum's ordinary
+design and authoring approval requirements when explicitly covered.
+Retain the pinned checkout requirements, applicable candidate-specific
+Compose and migration authorization, D01 gates, parallel writer and retry
+criteria, historical security and telemetry evidence, and separate
+capstone decision.
+[Historical GOV-R2](../docs/pe-308c-governance-proposal.md)
 
 ## Handoffs and audit record
 
